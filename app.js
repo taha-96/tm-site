@@ -192,6 +192,11 @@
     btn.addEventListener('click', function () {
       var src = btn.getAttribute('data-src');
       if (!src) return;
+      if (btn.classList.contains('is-playing')) return;
+      /* stop any other card that is already playing */
+      Array.prototype.forEach.call(document.querySelectorAll('.work-card__media.is-playing video'), function (other) {
+        other.pause();
+      });
       var v = document.createElement('video');
       v.src = src;
       v.controls = true;
