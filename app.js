@@ -186,6 +186,23 @@
     });
   }
 
+
+  /* ---------------- click-to-load work videos ---------------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.work-card__media'), function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-video');
+      if (!id) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://drive.google.com/file/d/' + id + '/preview';
+      frame.setAttribute('allow', 'autoplay; fullscreen');
+      frame.setAttribute('allowfullscreen', '');
+      frame.title = btn.getAttribute('aria-label') || 'video';
+      btn.innerHTML = '';
+      btn.appendChild(frame);
+      btn.style.cursor = 'default';
+    });
+  });
+
   /* ---------------- dust field ---------------- */
   var cv = document.querySelector('.dust');
   if (cv && !reduce && cv.getContext) {
