@@ -234,20 +234,30 @@
           y: Math.random() * H,
           r: (Math.random() * 1.3 + 0.35) * dpr,
           vx: (Math.random() - 0.5) * 0.14 * dpr,
-          vy: -(Math.random() * 0.22 + 0.05) * dpr,
+          vy: (Math.random() - 0.5) * 0.16 * dpr,
           a: Math.random() * 0.45 + 0.12,
           ph: Math.random() * 6.283
         });
       }
     }
+    var lastY = window.pageYOffset || 0, flow = 0, flowTarget = 0, flowK = window.innerWidth < 700 ? 0.07 : 0.13;
+    window.addEventListener('scroll', function () {
+      var y = window.pageYOffset || 0;
+      var d = y - lastY;
+      lastY = y;
+      flowTarget = Math.max(-2.6, Math.min(2.6, d * flowK));
+    }, { passive: true });
     function tick() {
       t += 0.016;
+      flow += (flowTarget - flow) * 0.055;
+      flowTarget *= 0.93;
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
-        p.x += p.vx + Math.sin(t * 0.6 + p.ph) * 0.07 * dpr;
-        p.y += p.vy;
+        p.x += p.vx + Math.sin(t * 0.6 + p.ph) * 0.07 * dpr + flow * 0.18 * dpr;
+        p.y += p.vy + flow * dpr;
         if (p.y < -12) { p.y = H + 12; p.x = Math.random() * W; }
+        if (p.y > H + 12) { p.y = -12; p.x = Math.random() * W; }
         if (p.x < -12) p.x = W + 12;
         if (p.x > W + 12) p.x = -12;
         var al = p.a * (0.5 + 0.5 * Math.sin(t * 1.3 + p.ph));
