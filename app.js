@@ -190,16 +190,25 @@
   /* ---------------- click-to-load work videos ---------------- */
   Array.prototype.forEach.call(document.querySelectorAll('.work-card__media'), function (btn) {
     btn.addEventListener('click', function () {
-      var id = btn.getAttribute('data-video');
-      if (!id) return;
-      var frame = document.createElement('iframe');
-      frame.src = 'https://drive.google.com/file/d/' + id + '/preview';
-      frame.setAttribute('allow', 'autoplay; fullscreen');
-      frame.setAttribute('allowfullscreen', '');
-      frame.title = btn.getAttribute('aria-label') || 'video';
+      var src = btn.getAttribute('data-src');
+      if (!src) return;
+      var v = document.createElement('video');
+      v.src = src;
+      v.controls = true;
+      v.autoplay = true;
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
+      v.preload = 'none';
+      var poster = btn.getAttribute('data-poster');
+      if (poster) v.setAttribute('poster', poster);
+      v.title = btn.getAttribute('aria-label') || 'video';
       btn.innerHTML = '';
-      btn.appendChild(frame);
+      btn.appendChild(v);
       btn.style.cursor = 'default';
+      btn.classList.add('is-playing');
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () {});
     });
   });
 
