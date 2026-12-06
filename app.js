@@ -305,8 +305,8 @@
     var flowVel = 0;          /* mote drift speed at the reference depth, px/s */
     var flowPx = 0;           /* accumulated drift at the reference depth, px */
     var REF_Z = 1.5;          /* depth the flow speed is quoted at */
-    var MAX_FLOW = 85;        /* hard cap on flow speed, px/s */
-    var MAX_DISP = 45;        /* hard cap on drift offset, px */
+    var MAX_FLOW = 50;        /* hard cap on flow speed, px/s (about the nearest motes' own drift) */
+    var MAX_DISP = 28;        /* hard cap on drift offset, px */
     window.addEventListener('scroll', function () {
       scrollY = window.pageYOffset || 0;
     }, { passive: true });
@@ -350,11 +350,11 @@
       scrollVel += (instVel - scrollVel) * (dt * 12 > 1 ? 1 : dt * 12);
       var absVel = scrollVel < 0 ? -scrollVel : scrollVel;
       if (absVel > window.__dust.peakScrollSpeed) window.__dust.peakScrollSpeed = Math.round(absVel);
-      var tgt = MAX_FLOW * Math.tanh(scrollVel * 0.004);     /* saturates well before the cap */
+      var tgt = MAX_FLOW * Math.tanh(scrollVel * 0.0035);    /* saturates well before the cap */
       flowVel += (tgt - flowVel) * (dt * 14 > 1 ? 1 : dt * 14);
       if (flowVel > MAX_FLOW) flowVel = MAX_FLOW; else if (flowVel < -MAX_FLOW) flowVel = -MAX_FLOW;
       flowPx += flowVel * dt;
-      flowPx *= Math.exp(-dt / 0.16);                        /* burst dies in a few hundred ms */
+      flowPx *= Math.exp(-dt / 0.18);                        /* burst dies in a few hundred ms */
       if (flowPx > MAX_DISP) flowPx = MAX_DISP; else if (flowPx < -MAX_DISP) flowPx = -MAX_DISP;
       var af = flowVel < 0 ? -flowVel : flowVel;
       if (af > window.__dust.peakFlowSpeed) window.__dust.peakFlowSpeed = Math.round(af);
