@@ -5,6 +5,55 @@
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var lerp = function (a, b, t) { return a + (b - a) * t; };
 
+  /* ---------------- articles ----------------
+     One line per article: { title: '...', desc: '...', url: 'https://...' }
+     Empty array = the section and its nav link stay hidden. */
+  var ARTICLES = [
+    { title: 'الجميع يعلن النصر.. من يدفع الثمن الحقيقي للصراع الأمريكي–الإيراني؟', url: 'https://darelhilal.com/News/3216517.aspx' },
+    { title: 'اغتيالات وانهيار مفاوضات.. كيف تحولت الحرب الأمريكية الإيرانية إلى صراع مفتوح؟', url: 'https://darelhilal.com/News/3222417.aspx' }
+  ];
+  (function renderArticles() {
+    var sec = document.getElementById('articles');
+    var grid = document.getElementById('articles-grid');
+    var navLink = document.querySelector('.nav__articles');
+    if (!sec || !grid) return;
+    if (!ARTICLES.length) {
+      sec.hidden = true;
+      if (navLink) navLink.hidden = true;
+      return;
+    }
+    for (var i = 0; i < ARTICLES.length; i++) {
+      var a = ARTICLES[i] || {};
+      var el = document.createElement('a');
+      el.className = 'art reveal';
+      el.href = a.url || '#';
+      el.target = '_blank';
+      el.rel = 'noopener';
+      el.style.setProperty('--d', (0.02 + i * 0.04) + 's');
+      var n = document.createElement('span');
+      n.className = 'art__n';
+      n.textContent = ('0' + (i + 1)).slice(-2);
+      var t = document.createElement('span');
+      t.className = 'art__title';
+      t.textContent = a.title || '';
+      el.appendChild(n);
+      el.appendChild(t);
+      if (a.desc) {
+        var d = document.createElement('span');
+        d.className = 'art__desc';
+        d.textContent = a.desc;
+        el.appendChild(d);
+      }
+      var g = document.createElement('span');
+      g.className = 'art__go';
+      g.textContent = 'اقرأ المقال';
+      el.appendChild(g);
+      grid.appendChild(el);
+    }
+    sec.hidden = false;
+    if (navLink) navLink.hidden = false;
+  })();
+
   /* ---------------- reveal on scroll ---------------- */
   var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   function countUp(el, n) {
