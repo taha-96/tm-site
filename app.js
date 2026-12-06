@@ -282,6 +282,7 @@
       p.ph = Math.random() * 6.2832;
       p.tw = 0.5 + Math.random() * 1.6;                /* twinkle rate */
       p.blue = Math.random() < 0.16;                   /* a few cold motes */
+      p._jump = true;                                  /* teleport: not motion */
       return p;
     }
     function seed() {
@@ -372,21 +373,22 @@
         if (p.z < ZNEAR) { spawn(p, true); }
         p.x += p.vx * dt;
         p.y += p.vy * dt;
-        if (p.y > 1.7) { p.y -= 3.4; p.x = (Math.random() * 2 - 1) * 1.35 * (ASPECT > 1 ? ASPECT : 1); }
-        else if (p.y < -1.7) { p.y += 3.4; p.x = (Math.random() * 2 - 1) * 1.35 * (ASPECT > 1 ? ASPECT : 1); }
-        if (p.x > 1.7 * ASPECT) p.x -= 3.4 * ASPECT;
-        else if (p.x < -1.7 * ASPECT) p.x += 3.4 * ASPECT;
+        if (p.y > 1.7) { p.y -= 3.4; p.x = (Math.random() * 2 - 1) * 1.35 * (ASPECT > 1 ? ASPECT : 1); p._jump = true; }
+        else if (p.y < -1.7) { p.y += 3.4; p.x = (Math.random() * 2 - 1) * 1.35 * (ASPECT > 1 ? ASPECT : 1); p._jump = true; }
+        if (p.x > 1.7 * ASPECT) { p.x -= 3.4 * ASPECT; p._jump = true; }
+        else if (p.x < -1.7 * ASPECT) { p.x += 3.4 * ASPECT; p._jump = true; }
 
         var s = FOCAL / p.z;                                  /* px per world unit */
         var par = REF_Z / p.z;                                /* nearer layers drift more */
         if (par > 1.6) par = 1.6; else if (par < 0.4) par = 0.4;
         var sx = cx + (p.x - camX) * s;
         var sy = cy + (p.y - camY) * s + flowPx * par;
-        if (p._sy !== undefined) {
+        if (p._sy !== undefined && !p._jump) {
           var mv = (sy - p._sy) / dt;
           if (mv < 0) mv = -mv;
           if (mv > window.__dust.peakMoteSpeed) window.__dust.peakMoteSpeed = Math.round(mv);
         }
+        p._jump = false;
         p._sy = sy;
         var sr = p.r * s;                                     /* screen radius, px */
         if (sr < 0.35) continue;
