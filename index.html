@@ -3,25 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TM — مونتاج · ميكساج · إخراج</title>
-<meta name="description" content="TM — مونتاج، ميكساج، إخراج، كتابة سكريبتات، تقارير إخبارية، وتحقيقات استقصائية.">
+<title id="doc-title">TM — مونتاج · ميكساج · إخراج</title>
+<meta name="description" id="doc-desc" content="TM — مونتاج، ميكساج، إخراج، كتابة سكريبتات، تقارير إخبارية، وتحقيقات استقصائية.">
 <meta name="theme-color" content="#08070a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TM — Taha El-Hammamey">
+<meta property="og:url" content="https://taha-96.github.io/tm-site/">
+<meta property="og:title" content="TM — مونتاج · ميكساج · إخراج">
+<meta property="og:description" content="مونتاج، ميكساج، إخراج، كتابة سكريبتات، تقارير إخبارية، وتحقيقات استقصائية.">
+<meta property="og:image" content="https://taha-96.github.io/tm-site/og.jpg">
+<meta property="og:image:secure_url" content="https://taha-96.github.io/tm-site/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TM — Taha El-Hammamey">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TM — مونتاج · ميكساج · إخراج">
+<meta name="twitter:description" content="مونتاج، ميكساج، إخراج، كتابة سكريبتات، تقارير إخبارية، وتحقيقات استقصائية.">
+<meta name="twitter:image" content="https://taha-96.github.io/tm-site/og.jpg">
+
 <link rel="preload" as="font" type="font/woff2" href="kufi-700.woff2" crossorigin>
-<script>document.documentElement.className+=" js";</script>
-<link rel="stylesheet" href="styles.css?v=20261207-7">
+<script>(function(){var d=document.documentElement;d.className+=" js";var l=null;try{l=localStorage.getItem("tm-lang")}catch(e){}var m=/[?&]lang=(ar|en)/.exec(location.search);if(m)l=m[1];if(l!=="en"&&l!=="ar")l="ar";d.lang=l;d.dir=(l==="ar"?"rtl":"ltr");d.setAttribute("data-lang",l);})();</script>
+<link rel="stylesheet" href="styles.css?v=20261207-8">
 </head>
 <body>
 
 <div class="progress" aria-hidden="true"><i></i></div>
 
-<nav class="nav" aria-label="التنقل الرئيسي">
+<nav class="nav" aria-label="التنقل الرئيسي" data-en-aria="Main navigation">
   <a class="brand" href="#top">TM<span class="brand__name">Taha El-Hammamey</span></a>
   <div class="links">
-    <a href="#work">الأعمال</a>
-    <a href="#services">الخدمات</a>
-    <a class="nav__articles" href="#articles" hidden>المقالات</a>
-    <a href="#contact">تواصل</a>
+    <a href="#work" data-en="Work">الأعمال</a>
+    <a href="#services" data-en="Services">الخدمات</a>
+    <a class="nav__articles" href="#articles" data-en="Articles" hidden>المقالات</a>
+    <a href="#contact" data-en="Contact">تواصل</a>
+    <button class="lang" type="button" aria-label="تبديل اللغة / Switch language">
+      <span class="lang__opt" data-opt="ar">ع</span><span class="lang__sep" aria-hidden="true">/</span><span class="lang__opt" data-opt="en">EN</span>
+    </button>
   </div>
 </nav>
 
@@ -36,7 +58,7 @@
 
     <div class="hero__inner">
       <h1 class="hero__h1">
-        <span class="hl"><span class="hl__in">مونتاج</span></span><i class="dot">·</i><span class="hl"><span class="hl__in">ميكساج</span></span><i class="dot">·</i><span class="hl"><span class="hl__in">إخراج</span></span>
+        <span class="hl"><span class="hl__in" data-en="Editing">مونتاج</span></span><i class="dot">·</i><span class="hl"><span class="hl__in" data-en="Mixing">ميكساج</span></span><i class="dot">·</i><span class="hl"><span class="hl__in" data-en="Directing">إخراج</span></span>
       </h1>
       <div class="hero__rule reveal" style="--d:.1s"></div>
 
@@ -48,20 +70,20 @@
         <span class="hero__lens" aria-hidden="true"></span>
       </div>
 
-      <p class="hero__sub reveal" style="--d:.24s">كتابة سكريبتات · تقارير إخبارية · تحقيقات استقصائية</p>
-      <a class="btn reveal magnet" href="#work" style="--d:.3s">شاهد الأعمال <i>←</i></a>
+      <p class="hero__sub reveal" style="--d:.24s" data-en="Scriptwriting · News reporting · Investigative journalism">كتابة سكريبتات · تقارير إخبارية · تحقيقات استقصائية</p>
+      <a class="btn reveal magnet" href="#work" style="--d:.3s"><span data-en="See the work">شاهد الأعمال</span> <i>←</i></a>
       <p class="signature reveal" style="--d:.38s">TM<i>·</i>Taha El-Hammamey</p>
     </div>
   </header>
 
-  <section class="chapter" id="chapter" aria-label="عن الشغل">
+  <section class="chapter" id="chapter" aria-label="عن الشغل" data-en-aria="About the work">
     <div class="chapter__pin">
       <div class="chapter__wall" aria-hidden="true"></div>
       <div class="chapter__veil" aria-hidden="true"></div>
       <div class="chapter__copy">
         <span class="chapter__kicker">TM</span>
-        <h2 class="chapter__title">مونتاج · ميكساج · إخراج</h2>
-        <p class="chapter__body">من الفكرة للنسخة النهائية: صورة، وصوت، وحكاية.</p>
+        <h2 class="chapter__title" data-en="Editing · Mixing · Directing">مونتاج · ميكساج · إخراج</h2>
+        <p class="chapter__body" data-en="From first idea to final cut: picture, sound and story.">من الفكرة للنسخة النهائية: صورة، وصوت، وحكاية.</p>
         <div class="chapter__rule" aria-hidden="true"></div>
       </div>
     </div>
@@ -69,26 +91,26 @@
 
   <section class="section work" id="work">
     <div class="head reveal">
-      <h2>الأعمال</h2>
+      <h2 data-en="Work">الأعمال</h2>
     </div>
 
     <div class="works">
       <article class="work-card reveal" style="--d:.04s">
-        <button class="work-card__media" type="button" data-src="video-1.mp4" data-poster="poster-1.jpg" aria-label="تشغيل: الحلقة الأولى — عجائب البلاد: فرسان الحجازيين في الصعيد">
+        <button class="work-card__media" type="button" data-src="video-1.mp4" data-poster="poster-1.jpg" aria-label="تشغيل: الحلقة الأولى — عجائب البلاد: فرسان الحجازيين في الصعيد" data-en-aria="Play: الحلقة الأولى — عجائب البلاد: فرسان الحجازيين في الصعيد">
           <img src="poster-1.jpg" alt="" width="1280" height="720" loading="lazy">
           <span class="work-card__play" aria-hidden="true"></span>
         </button>
         <h3 class="work-card__title">الحلقة الأولى — عجائب البلاد: فرسان الحجازيين في الصعيد</h3>
       </article>
       <article class="work-card reveal" style="--d:.11s">
-        <button class="work-card__media" type="button" data-src="video-2.mp4" data-poster="poster-2.jpg" aria-label="تشغيل: مسجد شيخ العرب همام">
+        <button class="work-card__media" type="button" data-src="video-2.mp4" data-poster="poster-2.jpg" aria-label="تشغيل: مسجد شيخ العرب همام" data-en-aria="Play: مسجد شيخ العرب همام">
           <img src="poster-2.jpg" alt="" width="1280" height="720" loading="lazy">
           <span class="work-card__play" aria-hidden="true"></span>
         </button>
         <h3 class="work-card__title">مسجد شيخ العرب همام</h3>
       </article>
       <article class="work-card reveal" style="--d:.18s">
-        <button class="work-card__media" type="button" data-src="video-3.mp4" data-poster="poster-3.jpg" aria-label="تشغيل: الأستاذ فهمي عمر — وثائقي">
+        <button class="work-card__media" type="button" data-src="video-3.mp4" data-poster="poster-3.jpg" aria-label="تشغيل: الأستاذ فهمي عمر — وثائقي" data-en-aria="Play: الأستاذ فهمي عمر — وثائقي">
           <img src="poster-3.jpg" alt="" width="1280" height="720" loading="lazy">
           <span class="work-card__play" aria-hidden="true"></span>
         </button>
@@ -99,23 +121,23 @@
 
   <section class="section services" id="services">
     <div class="head reveal">
-      <h2>الخدمات</h2>
+      <h2 data-en="Services">الخدمات</h2>
     </div>
 
     <div class="grid">
       <span class="grid__spot" aria-hidden="true"></span>
-      <div class="svc reveal" style="--d:.02s"><span class="svc__n" data-count="1">01</span><span class="svc__name">مونتاج</span></div>
-      <div class="svc reveal" style="--d:.06s"><span class="svc__n" data-count="2">02</span><span class="svc__name">ميكساج</span></div>
-      <div class="svc is-hot reveal" style="--d:.1s"><span class="svc__n" data-count="3">03</span><span class="svc__name">إخراج</span></div>
-      <div class="svc reveal" style="--d:.14s"><span class="svc__n" data-count="4">04</span><span class="svc__name">كتابة سكريبتات</span></div>
-      <div class="svc reveal" style="--d:.18s"><span class="svc__n" data-count="5">05</span><span class="svc__name">كتابة تقارير إخبارية</span></div>
-      <div class="svc reveal" style="--d:.22s"><span class="svc__n" data-count="6">06</span><span class="svc__name">عمل تحقيقات استقصائية</span></div>
+      <div class="svc reveal" style="--d:.02s"><span class="svc__n" data-count="1">01</span><span class="svc__name" data-en="Editing">مونتاج</span></div>
+      <div class="svc reveal" style="--d:.06s"><span class="svc__n" data-count="2">02</span><span class="svc__name" data-en="Mixing">ميكساج</span></div>
+      <div class="svc is-hot reveal" style="--d:.1s"><span class="svc__n" data-count="3">03</span><span class="svc__name" data-en="Directing">إخراج</span></div>
+      <div class="svc reveal" style="--d:.14s"><span class="svc__n" data-count="4">04</span><span class="svc__name" data-en="Scriptwriting">كتابة سكريبتات</span></div>
+      <div class="svc reveal" style="--d:.18s"><span class="svc__n" data-count="5">05</span><span class="svc__name" data-en="News reporting">كتابة تقارير إخبارية</span></div>
+      <div class="svc reveal" style="--d:.22s"><span class="svc__n" data-count="6">06</span><span class="svc__name" data-en="Investigative reporting">عمل تحقيقات استقصائية</span></div>
     </div>
   </section>
 
   <section class="section articles" id="articles" hidden>
     <div class="head reveal">
-      <h2>المقالات</h2>
+      <h2 data-en="Articles">المقالات</h2>
     </div>
 
     <div class="articles__grid" id="articles-grid"></div>
@@ -123,21 +145,21 @@
 
   <section class="section contact" id="contact">
     <div class="head reveal">
-      <h2>تواصل</h2>
+      <h2 data-en="Contact">تواصل</h2>
     </div>
 
     <div class="contact__rows">
       <a class="contact__row reveal" href="mailto:taha.hamamey1@gmail.com" style="--d:.04s">
-        <span class="contact__k">إيميل</span>
+        <span class="contact__k" data-en="Email">إيميل</span>
         <span class="contact__v" dir="ltr">taha.hamamey1@gmail.com</span>
       </a>
       <a class="contact__row reveal" href="https://wa.me/201065752375" target="_blank" rel="noopener" style="--d:.1s">
-        <span class="contact__k">واتساب</span>
+        <span class="contact__k" data-en="WhatsApp">واتساب</span>
         <span class="contact__v" dir="ltr">+20 106 575 2375</span>
       </a>
     </div>
 
-    <a class="btn btn--wa magnet reveal" href="https://wa.me/201065752375" target="_blank" rel="noopener" style="--d:.16s">تواصل واتساب</a>
+    <a class="btn btn--wa magnet reveal" href="https://wa.me/201065752375" target="_blank" rel="noopener" style="--d:.16s"><span data-en="Message on WhatsApp">تواصل واتساب</span></a>
   </section>
 
 </main>
@@ -149,6 +171,6 @@
 
 <canvas class="dust" aria-hidden="true"></canvas>
 
-<script src="app.js?v=20261207-7" defer></script>
+<script src="app.js?v=20261207-8" defer></script>
 </body>
 </html>

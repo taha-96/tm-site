@@ -24,6 +24,12 @@
 *,*::before,*::after{box-sizing:border-box}
 
 html{scroll-behavior:smooth;background:var(--ink)}
+@media (max-width:430px){
+  .nav{padding:16px var(--pad)}
+  .links{gap:11px;font-size:12px}
+  .links .lang{font-size:11px;gap:4px}
+}
+
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 body{
@@ -96,6 +102,23 @@ main,.foot{position:relative;z-index:1}
 }
 .links a:hover,.links a.is-active{color:var(--bone)}
 .links a:hover::after,.links a.is-active::after{transform:scaleX(1)}
+
+/* language toggle */
+.links .lang{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:0 0 4px;margin:0;border:0;background:none;cursor:pointer;
+  font-family:'Kufi',sans-serif;font-weight:500;font-size:12px;line-height:1;
+  letter-spacing:.1em;color:rgba(200,161,90,.42);
+  transition:color .25s ease;-webkit-tap-highlight-color:transparent;
+}
+.links .lang:hover,.links .lang:focus-visible{color:var(--gold)}
+.links .lang__sep{color:rgba(200,161,90,.22);font-size:11px}
+.links .lang__opt{transition:color .25s ease}
+.links .lang__opt.is-on{color:var(--gold)}
+
+/* mirrored details when the page reads left to right */
+[dir="ltr"] .progress i{transform-origin:left}
+[dir="ltr"] .links a::after{transform-origin:left}
 
 /* ---------- hero ---------- */
 

@@ -5,6 +5,32 @@
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var lerp = function (a, b, t) { return a + (b - a) * t; };
 
+  /* ---------------- language ---------------- */
+  var LANG_KEY = 'tm-lang';
+  var LANG = docEl.getAttribute('data-lang') === 'en' ? 'en' : 'ar';
+  var COPY = {
+    ar: {
+      read: 'اقرأ المقال',
+      title: 'TM — مونتاج · ميكساج · إخراج',
+      desc: 'TM — مونتاج، ميكساج، إخراج، كتابة سكريبتات، تقارير إخبارية، وتحقيقات استقصائية.',
+      year: '٢٠٢٦',
+      arrow: '←',
+      toggle: 'Switch to English'
+    },
+    en: {
+      read: 'Read the article',
+      title: 'TM — Editing · Mixing · Directing',
+      desc: 'TM — editing, sound mixing and directing, plus scriptwriting, news reporting and investigative journalism.',
+      year: '2026',
+      arrow: '→',
+      toggle: 'التبديل إلى العربية'
+    }
+  };
+  var i18nText = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
+  i18nText.forEach(function (el) { el.setAttribute('data-ar', el.textContent); });
+  var i18nAria = Array.prototype.slice.call(document.querySelectorAll('[data-en-aria]'));
+  i18nAria.forEach(function (el) { el.setAttribute('data-ar-aria', el.getAttribute('aria-label') || ''); });
+
   /* ---------------- articles ----------------
      One line per article: { title: '...', desc: '...', url: 'https://...' }
      Empty array = the section and its nav link stay hidden. */
@@ -12,11 +38,12 @@
     { title: 'الجميع يعلن النصر.. من يدفع الثمن الحقيقي للصراع الأمريكي–الإيراني؟', url: 'https://darelhilal.com/News/3216517.aspx' },
     { title: 'اغتيالات وانهيار مفاوضات.. كيف تحولت الحرب الأمريكية الإيرانية إلى صراع مفتوح؟', url: 'https://darelhilal.com/News/3222417.aspx' }
   ];
-  (function renderArticles() {
+  function renderArticles() {
     var sec = document.getElementById('articles');
     var grid = document.getElementById('articles-grid');
     var navLink = document.querySelector('.nav__articles');
     if (!sec || !grid) return;
+    grid.innerHTML = '';
     if (!ARTICLES.length) {
       sec.hidden = true;
       if (navLink) navLink.hidden = true;
@@ -46,15 +73,48 @@
       }
       var g = document.createElement('span');
       g.className = 'art__go';
-      g.textContent = 'اقرأ المقال';
+      g.textContent = COPY[LANG].read;
       el.appendChild(g);
       grid.appendChild(el);
+      if (revealReady) { if (io) io.observe(el); else el.classList.add('is-in'); }
     }
     sec.hidden = false;
     if (navLink) navLink.hidden = false;
-  })();
+  }
+
+  function applyLang(l) {
+    LANG = (l === 'en') ? 'en' : 'ar';
+    var c = COPY[LANG];
+    docEl.lang = LANG;
+    docEl.dir = (LANG === 'ar') ? 'rtl' : 'ltr';
+    docEl.setAttribute('data-lang', LANG);
+    i18nText.forEach(function (el) {
+      el.textContent = (LANG === 'en') ? el.getAttribute('data-en') : el.getAttribute('data-ar');
+    });
+    i18nAria.forEach(function (el) {
+      el.setAttribute('aria-label', (LANG === 'en') ? el.getAttribute('data-en-aria') : el.getAttribute('data-ar-aria'));
+    });
+    var t = document.getElementById('doc-title');
+    if (t) t.textContent = c.title;
+    var d = document.getElementById('doc-desc');
+    if (d) d.setAttribute('content', c.desc);
+    Array.prototype.forEach.call(document.querySelectorAll('.btn i'), function (i) { i.textContent = c.arrow; });
+    var y = document.querySelector('.year');
+    if (y) y.textContent = c.year;
+    Array.prototype.forEach.call(document.querySelectorAll('.lang__opt'), function (s) {
+      s.classList.toggle('is-on', s.getAttribute('data-opt') === LANG);
+    });
+    var lb = document.querySelector('.lang');
+    if (lb) lb.setAttribute('aria-label', c.toggle);
+    renderArticles();
+    try { localStorage.setItem(LANG_KEY, LANG); } catch (e) {}
+  }
+
+  var langBtn = document.querySelector('.lang');
+  if (langBtn) langBtn.addEventListener('click', function () { applyLang(LANG === 'ar' ? 'en' : 'ar'); });
 
   /* ---------------- reveal on scroll ---------------- */
+  var io = null, revealReady = false;
   var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   function countUp(el, n) {
     var t0 = performance.now(), dur = 760;
@@ -73,13 +133,14 @@
   if (reduce || !('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('is-in'); });
   } else {
-    var io = new IntersectionObserver(function (entries) {
+    io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { onIn(e.target); io.unobserve(e.target); }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     items.forEach(function (el) { io.observe(el); });
   }
+  revealReady = true;
 
   /* ---------------- hero headline ---------------- */
   var h1 = document.querySelector('.hero__h1');
@@ -481,4 +542,7 @@
       else { lastTs = 0; rafId = requestAnimationFrame(frame); }
     });
   }
+
+  /* ---------------- start ---------------- */
+  applyLang(LANG);
 })();
