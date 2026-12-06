@@ -298,9 +298,14 @@
       }
     }
 
-    /* scroll: velocity -> flow with easing, sign follows the direction */
+    /* scroll: smoothed velocity -> saturating flow with a hard speed cap */
     var scrollY = window.pageYOffset || 0, lastScrollY = scrollY;
-    var flow = 0, flowTarget = 0;
+    var scrollVel = 0;        /* low-passed scroll speed, px/s */
+    var flowVel = 0;          /* mote drift speed at the reference depth, px/s */
+    var flowPx = 0;           /* accumulated drift at the reference depth, px */
+    var REF_Z = 1.5;          /* depth the flow speed is quoted at */
+    var MAX_FLOW = 85;        /* hard cap on flow speed, px/s */
+    var MAX_DISP = 45;        /* hard cap on drift offset, px */
     window.addEventListener('scroll', function () {
       scrollY = window.pageYOffset || 0;
     }, { passive: true });
@@ -314,8 +319,15 @@
       }, { passive: true });
     }
 
-    var flowW = 0, frames = 0, fpsAcc = 0, fps = 0;
-    window.__dust = { fps: 0, frames: 0, count: COUNT, mobile: mobile, dpr: dpr };
+    var frames = 0, fpsAcc = 0, fps = 0;
+    window.__dust = {
+      fps: 0, frames: 0, count: COUNT, mobile: mobile, dpr: dpr,
+      peakMoteSpeed: 0, peakFlowSpeed: 0, peakDisp: 0, peakScrollSpeed: 0, maxFlow: MAX_FLOW,
+      resetPeak: function () {
+        window.__dust.peakMoteSpeed = 0; window.__dust.peakFlowSpeed = 0;
+        window.__dust.peakDisp = 0; window.__dust.peakScrollSpeed = 0;
+      }
+    };
 
     function frame(ts) {
       rafId = requestAnimationFrame(frame);
@@ -330,14 +342,23 @@
       if (fpsAcc >= 0.5) { fps = frames / fpsAcc; window.__dust.fps = Math.round(fps * 10) / 10; frames = 0; fpsAcc = 0; }
       window.__dust.frames++;
 
-      /* scroll flow: ease toward the current scroll velocity, then decay */
+      /* scroll flow: low-pass the input, saturate the map, cap the speed, decay fast */
       var d = scrollY - lastScrollY;
       lastScrollY = scrollY;
-      flowTarget = d * -0.0022;
-      if (flowTarget > 1.6) flowTarget = 1.6; else if (flowTarget < -1.6) flowTarget = -1.6;
-      flow += (flowTarget - flow) * (dt * 7 > 1 ? 1 : dt * 7);
-      flowW += flow * dt;
-      flowTarget *= 0.88;
+      var instVel = d / (dtRaw > 0.001 ? dtRaw : 0.001);
+      scrollVel += (instVel - scrollVel) * (dt * 12 > 1 ? 1 : dt * 12);
+      var absVel = scrollVel < 0 ? -scrollVel : scrollVel;
+      if (absVel > window.__dust.peakScrollSpeed) window.__dust.peakScrollSpeed = Math.round(absVel);
+      var tgt = MAX_FLOW * Math.tanh(scrollVel * 0.004);     /* saturates well before the cap */
+      flowVel += (tgt - flowVel) * (dt * 14 > 1 ? 1 : dt * 14);
+      if (flowVel > MAX_FLOW) flowVel = MAX_FLOW; else if (flowVel < -MAX_FLOW) flowVel = -MAX_FLOW;
+      flowPx += flowVel * dt;
+      flowPx *= Math.exp(-dt / 0.16);                        /* burst dies in a few hundred ms */
+      if (flowPx > MAX_DISP) flowPx = MAX_DISP; else if (flowPx < -MAX_DISP) flowPx = -MAX_DISP;
+      var af = flowVel < 0 ? -flowVel : flowVel;
+      if (af > window.__dust.peakFlowSpeed) window.__dust.peakFlowSpeed = Math.round(af);
+      var ad = flowPx < 0 ? -flowPx : flowPx;
+      if (ad > window.__dust.peakDisp) window.__dust.peakDisp = Math.round(ad);
 
       camX += (camTX - camX) * (dt * 4 > 1 ? 1 : dt * 4);
       camY += (camTY - camY) * (dt * 4 > 1 ? 1 : dt * 4);
@@ -350,15 +371,23 @@
         p.z -= p.vz * dt;
         if (p.z < ZNEAR) { spawn(p, true); }
         p.x += p.vx * dt;
-        p.y += p.vy * dt - flowW * 0.9;
+        p.y += p.vy * dt;
         if (p.y > 1.7) { p.y -= 3.4; p.x = (Math.random() * 2 - 1) * 1.35 * (ASPECT > 1 ? ASPECT : 1); }
         else if (p.y < -1.7) { p.y += 3.4; p.x = (Math.random() * 2 - 1) * 1.35 * (ASPECT > 1 ? ASPECT : 1); }
         if (p.x > 1.7 * ASPECT) p.x -= 3.4 * ASPECT;
         else if (p.x < -1.7 * ASPECT) p.x += 3.4 * ASPECT;
 
         var s = FOCAL / p.z;                                  /* px per world unit */
+        var par = REF_Z / p.z;                                /* nearer layers drift more */
+        if (par > 1.6) par = 1.6; else if (par < 0.4) par = 0.4;
         var sx = cx + (p.x - camX) * s;
-        var sy = cy + (p.y - camY) * s;
+        var sy = cy + (p.y - camY) * s + flowPx * par;
+        if (p._sy !== undefined) {
+          var mv = (sy - p._sy) / dt;
+          if (mv < 0) mv = -mv;
+          if (mv > window.__dust.peakMoteSpeed) window.__dust.peakMoteSpeed = Math.round(mv);
+        }
+        p._sy = sy;
         var sr = p.r * s;                                     /* screen radius, px */
         if (sr < 0.35) continue;
 
