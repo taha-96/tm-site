@@ -217,68 +217,188 @@
     });
   });
 
-  /* ---------------- dust field ---------------- */
+  /* ---------------- dust field: perspective depth field ---------------- */
   var cv = document.querySelector('.dust');
   if (cv && !reduce && cv.getContext) {
-    var ctx = cv.getContext('2d');
-    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    var W = 0, H = 0, parts = [], t = 0, rafId = 0;
+    var ctx = cv.getContext('2d', { alpha: true });
+    var mobile = window.innerWidth < 760;
+    var dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.5);
+    var W = 0, H = 0, cx = 0, cy = 0, ASPECT = 1;
+    var FOCAL = (mobile ? 420 : 640) * dpr;   /* focal length, device px */
+    var ZNEAR = 0.62, ZFAR = 4.6;             /* camera sits at z = 0 */
+    var COUNT = mobile ? 90 : 270;
+    var parts = [], rafId = 0, lastTs = 0, t = 0;
+
+    /* pre-rendered soft sprites: the frame loop never blurs or builds strings */
+    var GOLD = 'rgba(240,209,152,', BLUE = 'rgba(152,201,255,';
+    function soft(color, size) {
+      var c = document.createElement('canvas'), g, grd, r = size / 2;
+      c.width = c.height = size;
+      g = c.getContext('2d');
+      grd = g.createRadialGradient(r, r, 0, r, r, r);
+      grd.addColorStop(0, color + '1)');
+      grd.addColorStop(0.32, color + '0.62)');
+      grd.addColorStop(0.72, color + '0.18)');
+      grd.addColorStop(1, color + '0)');
+      g.fillStyle = grd;
+      g.beginPath(); g.arc(r, r, r, 0, 6.2832); g.fill();
+      return c;
+    }
+    /* bokeh disc for the nearest motes: soft body with a faint bright rim */
+    function bokeh(color, size) {
+      var c = document.createElement('canvas'), g, grd, r = size / 2;
+      c.width = c.height = size;
+      g = c.getContext('2d');
+      grd = g.createRadialGradient(r, r, 0, r, r, r);
+      grd.addColorStop(0, color + '0.34)');
+      grd.addColorStop(0.45, color + '0.30)');
+      grd.addColorStop(0.80, color + '0.32)');
+      grd.addColorStop(1, color + '0)');
+      g.fillStyle = grd;
+      g.beginPath(); g.arc(r, r, r, 0, 6.2832); g.fill();
+      return c;
+    }
+    /* 0 gold sharp, 1 gold soft, 2 gold bokeh, 3 blue sharp, 4 blue soft */
+    var SPR = [soft(GOLD, 48), soft(GOLD, 96), bokeh(GOLD, 192), soft(BLUE, 48), soft(BLUE, 96)];
 
     function size() {
       W = cv.width = Math.round(window.innerWidth * dpr);
       H = cv.height = Math.round(window.innerHeight * dpr);
       cv.style.width = window.innerWidth + 'px';
       cv.style.height = window.innerHeight + 'px';
+      cx = W / 2; cy = H / 2;
+      ASPECT = W / H;
+    }
+
+    function spawn(p, far) {
+      p.x = (Math.random() * 2 - 1) * 1.35 * (ASPECT > 1 ? ASPECT : 1);
+      p.y = (Math.random() * 2 - 1) * 1.35;
+      p.z = far ? ZFAR * (0.72 + Math.random() * 0.28) : ZNEAR + Math.pow(Math.random(), 1.7) * (ZFAR - ZNEAR);
+      p.r = 0.008 + Math.pow(Math.random(), 1.5) * 0.030;  /* world radius, more large ones */
+      p.vx = (Math.random() - 0.5) * 0.045;            /* world drift / s */
+      p.vy = (Math.random() - 0.5) * 0.05;
+      p.vz = 0.045 + Math.random() * 0.075;            /* approach speed, z / s */
+      p.a = 0.55 + Math.random() * 0.45;
+      p.ph = Math.random() * 6.2832;
+      p.tw = 0.5 + Math.random() * 1.6;                /* twinkle rate */
+      p.blue = Math.random() < 0.16;                   /* a few cold motes */
+      return p;
     }
     function seed() {
-      var n = window.innerWidth < 700 ? 26 : 66;
       parts = [];
-      for (var i = 0; i < n; i++) {
-        parts.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          r: (Math.random() * 1.3 + 0.35) * dpr,
-          vx: (Math.random() - 0.5) * 0.14 * dpr,
-          vy: (Math.random() - 0.5) * 0.16 * dpr,
-          a: Math.random() * 0.45 + 0.12,
-          ph: Math.random() * 6.283
-        });
+      for (var i = 0; i < COUNT; i++) parts.push(spawn({}, false));
+      /* a handful of very close motes: big soft bokeh that reads as foreground */
+      for (var j = 0; j < (mobile ? 3 : 6); j++) {
+        var b = spawn({}, false);
+        b.z = ZNEAR + Math.random() * 0.55;
+        b.r = 0.045 + Math.random() * 0.045;
+        b.a = 0.22 + Math.random() * 0.20;
+        b.vz *= 0.4;
+        parts.push(b);
       }
     }
-    var lastY = window.pageYOffset || 0, flow = 0, flowTarget = 0, flowK = window.innerWidth < 700 ? 0.07 : 0.13;
+
+    /* scroll: velocity -> flow with easing, sign follows the direction */
+    var scrollY = window.pageYOffset || 0, lastScrollY = scrollY;
+    var flow = 0, flowTarget = 0;
     window.addEventListener('scroll', function () {
-      var y = window.pageYOffset || 0;
-      var d = y - lastY;
-      lastY = y;
-      flowTarget = Math.max(-2.6, Math.min(2.6, d * flowK));
+      scrollY = window.pageYOffset || 0;
     }, { passive: true });
-    function tick() {
-      t += 0.016;
-      flow += (flowTarget - flow) * 0.055;
-      flowTarget *= 0.93;
+
+    /* cursor: the camera slides a little; nearer layers move more */
+    var camX = 0, camY = 0, camTX = 0, camTY = 0;
+    if (!mobile) {
+      window.addEventListener('pointermove', function (e) {
+        camTX = (e.clientX / window.innerWidth - 0.5) * 0.30;
+        camTY = (e.clientY / window.innerHeight - 0.5) * 0.30;
+      }, { passive: true });
+    }
+
+    var flowW = 0, frames = 0, fpsAcc = 0, fps = 0;
+    window.__dust = { fps: 0, frames: 0, count: COUNT, mobile: mobile, dpr: dpr };
+
+    function frame(ts) {
+      rafId = requestAnimationFrame(frame);
+      if (!lastTs) { lastTs = ts; return; }
+      var dtRaw = (ts - lastTs) / 1000;
+      lastTs = ts;
+      var dt = dtRaw > 0.05 ? 0.05 : dtRaw;
+      t += dt;
+
+      /* measured frame rate, reported through window.__dust */
+      frames++; fpsAcc += dtRaw;
+      if (fpsAcc >= 0.5) { fps = frames / fpsAcc; window.__dust.fps = Math.round(fps * 10) / 10; frames = 0; fpsAcc = 0; }
+      window.__dust.frames++;
+
+      /* scroll flow: ease toward the current scroll velocity, then decay */
+      var d = scrollY - lastScrollY;
+      lastScrollY = scrollY;
+      flowTarget = d * -0.0022;
+      if (flowTarget > 1.6) flowTarget = 1.6; else if (flowTarget < -1.6) flowTarget = -1.6;
+      flow += (flowTarget - flow) * (dt * 7 > 1 ? 1 : dt * 7);
+      flowW += flow * dt;
+      flowTarget *= 0.88;
+
+      camX += (camTX - camX) * (dt * 4 > 1 ? 1 : dt * 4);
+      camY += (camTY - camY) * (dt * 4 > 1 ? 1 : dt * 4);
+
       ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
-        p.x += p.vx + Math.sin(t * 0.6 + p.ph) * 0.07 * dpr + flow * 0.18 * dpr;
-        p.y += p.vy + flow * dpr;
-        if (p.y < -12) { p.y = H + 12; p.x = Math.random() * W; }
-        if (p.y > H + 12) { p.y = -12; p.x = Math.random() * W; }
-        if (p.x < -12) p.x = W + 12;
-        if (p.x > W + 12) p.x = -12;
-        var al = p.a * (0.5 + 0.5 * Math.sin(t * 1.3 + p.ph));
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, 6.2832);
-        ctx.fillStyle = 'rgba(228,199,142,' + al.toFixed(3) + ')';
-        ctx.fill();
+        p.z -= p.vz * dt;
+        if (p.z < ZNEAR) { spawn(p, true); }
+        p.x += p.vx * dt;
+        p.y += p.vy * dt - flowW * 0.9;
+        if (p.y > 1.7) { p.y -= 3.4; p.x = (Math.random() * 2 - 1) * 1.35 * (ASPECT > 1 ? ASPECT : 1); }
+        else if (p.y < -1.7) { p.y += 3.4; p.x = (Math.random() * 2 - 1) * 1.35 * (ASPECT > 1 ? ASPECT : 1); }
+        if (p.x > 1.7 * ASPECT) p.x -= 3.4 * ASPECT;
+        else if (p.x < -1.7 * ASPECT) p.x += 3.4 * ASPECT;
+
+        var s = FOCAL / p.z;                                  /* px per world unit */
+        var sx = cx + (p.x - camX) * s;
+        var sy = cy + (p.y - camY) * s;
+        var sr = p.r * s;                                     /* screen radius, px */
+        if (sr < 0.35) continue;
+
+        var idx = p.blue ? 3 : 0;
+        var dia;
+        if (sr > 11) { idx = p.blue ? 4 : 2; dia = sr * 3.4; }        /* nearest: bokeh */
+        else if (sr > 3) { idx = p.blue ? 4 : 1; dia = sr * 2.8; }    /* mid: soft */
+        else { dia = sr * 3.0; }                                     /* far: small point */
+
+        var zt = (p.z - ZNEAR) / (ZFAR - ZNEAR);              /* 0 near .. 1 far */
+        var inv = 1 - zt;
+        var a = p.a * (0.10 + 0.90 * inv * Math.sqrt(inv));
+        a *= 0.74 + 0.26 * Math.sin(t * p.tw + p.ph);
+        if (a < 0.012) continue;
+        if (a > 1) a = 1;
+        ctx.globalAlpha = a;
+        ctx.drawImage(SPR[idx], sx - dia * 0.5, sy - dia * 0.5, dia, dia);
       }
-      rafId = requestAnimationFrame(tick);
+      ctx.globalAlpha = 1;
     }
+
     size(); seed();
-    rafId = requestAnimationFrame(tick);
-    window.addEventListener('resize', function () { size(); seed(); });
+    rafId = requestAnimationFrame(frame);
+    var rt = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () {
+        var wasMobile = mobile;
+        mobile = window.innerWidth < 760;
+        dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.5);
+        FOCAL = (mobile ? 420 : 640) * dpr;
+        COUNT = mobile ? 64 : 210;
+        size();
+        if (wasMobile !== mobile) seed();
+        window.__dust.count = COUNT;
+      }, 180);
+    });
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { cancelAnimationFrame(rafId); }
-      else { rafId = requestAnimationFrame(tick); }
+      else { lastTs = 0; rafId = requestAnimationFrame(frame); }
     });
   }
 })();
