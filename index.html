@@ -28,7 +28,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="kufi-700.woff2" crossorigin>
 <script>(function(){var d=document.documentElement;d.className+=" js";var l=null;try{l=localStorage.getItem("tm-lang")}catch(e){}var m=/[?&]lang=(ar|en)/.exec(location.search);if(m)l=m[1];if(l!=="en"&&l!=="ar")l="ar";d.lang=l;d.dir=(l==="ar"?"rtl":"ltr");d.setAttribute("data-lang",l);})();</script>
-<link rel="stylesheet" href="styles.css?v=20261207-12">
+<link rel="stylesheet" href="styles.css?v=20261207-13">
 </head>
 <body>
 
@@ -64,12 +64,13 @@
       <div class="hero__rule reveal" style="--d:.1s"></div>
 
       <div class="hero__statue reveal" style="--d:.16s">
-        <img src="statue.jpg"
-             srcset="statue-sm.jpg 600w, statue.jpg 875w"
-             sizes="(max-width: 560px) 300px, 540px"
-             width="875" height="1313" alt="" fetchpriority="high">
+        <picture>
+          <source media="(max-width:560px)" srcset="hero-knight-sm.webp">
+          <img src="hero-knight.webp" width="1562" height="2154" alt="" fetchpriority="high">
+        </picture>
         <span class="hero__lens" aria-hidden="true"></span>
       </div>
+      <div class="hero__dust hero__dust--front" aria-hidden="true"></div>
 
       <p class="hero__sub reveal" style="--d:.24s" data-en="Scriptwriting · News reporting · Investigative journalism">كتابة سكريبتات · تقارير إخبارية · تحقيقات استقصائية</p>
       <a class="btn reveal magnet" href="#work" style="--d:.3s"><span data-en="See the work">شاهد الأعمال</span> <i>←</i></a>
@@ -185,6 +186,6 @@
 
 <canvas class="dust" aria-hidden="true"></canvas>
 
-<script src="app.js?v=20261207-12" defer></script>
+<script src="app.js?v=20261207-13" defer></script>
 </body>
 </html>
