@@ -147,6 +147,64 @@
   }
   renderAds();
 
+  /* ---------------- report videos ----------------
+     One line per report: { title: '...', src: 'reports-1.mp4', poster: 'reports-1.jpg', en: 'English title (optional)' }
+     Empty array = the section and its nav link stay hidden. */
+  var REPORTS = [];
+  function renderReports() {
+    var sec = document.getElementById('reports');
+    var grid = document.getElementById('reports-grid');
+    var navLink = document.querySelector('.nav__reports');
+    if (!sec || !grid) return;
+    grid.innerHTML = '';
+    if (!REPORTS.length) {
+      sec.hidden = true;
+      if (navLink) navLink.hidden = true;
+      return;
+    }
+    for (var i = 0; i < REPORTS.length; i++) {
+      var a = REPORTS[i] || {};
+      var card = document.createElement('article');
+      card.className = 'work-card reveal';
+      card.style.setProperty('--d', (0.04 + i * 0.07) + 's');
+      var btn = document.createElement('button');
+      btn.className = 'work-card__media';
+      btn.type = 'button';
+      btn.setAttribute('data-src', a.src || '');
+      if (a.poster) btn.setAttribute('data-poster', a.poster);
+      btn.setAttribute('aria-label', 'تشغيل: ' + (a.title || ''));
+      btn.setAttribute('data-ar-aria', 'تشغيل: ' + (a.title || ''));
+      btn.setAttribute('data-en-aria', 'Play: ' + (a.en || a.title || ''));
+      i18nAria.push(btn);
+      var img = document.createElement('img');
+      img.src = a.poster || '';
+      img.alt = '';
+      img.width = 1280;
+      img.height = 720;
+      img.loading = 'lazy';
+      var play = document.createElement('span');
+      play.className = 'work-card__play';
+      play.setAttribute('aria-hidden', 'true');
+      btn.appendChild(img);
+      btn.appendChild(play);
+      var h3 = document.createElement('h3');
+      h3.className = 'work-card__title';
+      h3.textContent = a.title || '';
+      if (a.en) {
+        h3.setAttribute('data-en', a.en);
+        h3.setAttribute('data-ar', a.title || '');
+        i18nText.push(h3);
+      }
+      card.appendChild(btn);
+      card.appendChild(h3);
+      grid.appendChild(card);
+      if (revealReady) { if (io) io.observe(card); else card.classList.add('is-in'); }
+    }
+    sec.hidden = false;
+    if (navLink) navLink.hidden = false;
+  }
+  renderReports();
+
   function applyLang(l) {
     LANG = (l === 'en') ? 'en' : 'ar';
     var c = COPY[LANG];
