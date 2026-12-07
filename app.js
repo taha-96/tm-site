@@ -85,7 +85,13 @@
   /* ---------------- simple ad videos ----------------
      One line per ad: { title: '...', src: 'ads-1.mp4', poster: 'ads-1.jpg', en: 'English title (optional)' }
      Empty array = the section and its nav link stay hidden. */
-  var ADS = [];
+  var ADS = [
+    { title: 'إعلان مركز سينان الجراحي', src: 'ads-1.mp4', poster: 'ads-1.jpg', en: 'Sinan Surgical Center ad' },
+    { title: 'إعلان R3 بلايستيشن — فرشوط', src: 'ads-2.mp4', poster: 'ads-2.jpg', en: 'R3 Playstation — Farshout' },
+    { title: 'إعلان ALIENZ للسيارات', src: 'ads-3.mp4', poster: 'ads-3.jpg', en: 'ALIENZ cars ad' },
+    { title: 'إعلان بورجي جروب', src: 'ads-4.mp4', poster: 'ads-4.jpg', en: 'Borgy Group ad' },
+    { title: 'إعلان أباجورات خشب مضيئة', src: 'ads-5.mp4', poster: 'ads-5.jpg', en: 'Lit wooden lamps ad' }
+  ];
   function renderAds() {
     var sec = document.getElementById('ads');
     var grid = document.getElementById('ads-grid');
