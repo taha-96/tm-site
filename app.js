@@ -384,7 +384,7 @@
       p.x = (Math.random() * 2 - 1) * 1.35 * (ASPECT > 1 ? ASPECT : 1);
       p.y = (Math.random() * 2 - 1) * 1.35;
       p.z = far ? ZFAR * (0.72 + Math.random() * 0.28) : ZNEAR + Math.pow(Math.random(), 1.7) * (ZFAR - ZNEAR);
-      p.r = 0.008 + Math.pow(Math.random(), 1.5) * 0.030;  /* world radius, more large ones */
+      p.r = 0.0045 + Math.pow(Math.random(), 1.8) * 0.012;  /* world radius: fine dust, the near ones read soft */
       p.vx = (Math.random() - 0.5) * 0.045;            /* world drift / s */
       p.vy = (Math.random() - 0.5) * 0.05;
       p.vz = 0.045 + Math.random() * 0.075;            /* approach speed, z / s */
@@ -399,11 +399,11 @@
       parts = [];
       for (var i = 0; i < COUNT; i++) parts.push(spawn({}, false));
       /* a handful of very close motes: big soft bokeh that reads as foreground */
-      for (var j = 0; j < (mobile ? 3 : 6); j++) {
+      for (var j = 0; j < (mobile ? 2 : 3); j++) {
         var b = spawn({}, false);
         b.z = ZNEAR + Math.random() * 0.55;
-        b.r = 0.045 + Math.random() * 0.045;
-        b.a = 0.22 + Math.random() * 0.20;
+        b.r = 0.013 + Math.random() * 0.009;
+        b.a = 0.16 + Math.random() * 0.14;
         b.vz *= 0.4;
         parts.push(b);
       }
@@ -505,8 +505,8 @@
 
         var idx = p.blue ? 3 : 0;
         var dia;
-        if (sr > 11) { idx = p.blue ? 4 : 2; dia = sr * 3.4; }        /* nearest: bokeh */
-        else if (sr > 3) { idx = p.blue ? 4 : 1; dia = sr * 2.8; }    /* mid: soft */
+        if (sr > 15) { idx = p.blue ? 4 : 2; dia = sr * 2.2; }        /* nearest: soft bokeh speck */
+        else if (sr > 4) { idx = p.blue ? 4 : 1; dia = sr * 2.6; }    /* mid: soft */
         else { dia = sr * 3.0; }                                     /* far: small point */
 
         var zt = (p.z - ZNEAR) / (ZFAR - ZNEAR);              /* 0 near .. 1 far */
@@ -531,7 +531,7 @@
         mobile = window.innerWidth < 760;
         dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.5);
         FOCAL = (mobile ? 420 : 640) * dpr;
-        COUNT = mobile ? 64 : 210;
+        COUNT = mobile ? 84 : 210;
         size();
         if (wasMobile !== mobile) seed();
         window.__dust.count = COUNT;

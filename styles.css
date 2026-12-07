@@ -584,7 +584,7 @@ main,.foot{position:relative;z-index:1}
   .head{flex-wrap:wrap}
   .head h2{font-size:24px}
   .grid__spot{display:none}
-  .dust{opacity:.45}
+  .dust{opacity:.52}
 }
 
 @media (prefers-reduced-motion:reduce){
