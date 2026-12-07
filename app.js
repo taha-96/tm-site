@@ -11,16 +11,16 @@
   var COPY = {
     ar: {
       read: 'اقرأ المقال',
-      title: 'TM — مونتاج · ميكساج · إخراج',
-      desc: 'TM — مونتاج، ميكساج، إخراج، كتابة سكريبتات، تقارير إخبارية، وتحقيقات استقصائية.',
+      title: 'TM — كتابة · إخراج · إبداع',
+      desc: 'TM — كتابة، إخراج، إبداع، تقارير إخبارية، وتحقيقات استقصائية.',
       year: '٢٠٢٦',
       arrow: '←',
       toggle: 'Switch to English'
     },
     en: {
       read: 'Read the article',
-      title: 'TM — Editing · Mixing · Directing',
-      desc: 'TM — editing, sound mixing and directing, plus scriptwriting, news reporting and investigative journalism.',
+      title: 'TM — Writing · Directing · Creativity',
+      desc: 'TM — writing, directing and creativity, plus news reporting and investigative journalism.',
       year: '2026',
       arrow: '→',
       toggle: 'التبديل إلى العربية'
