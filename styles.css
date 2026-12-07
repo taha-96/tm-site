@@ -606,6 +606,7 @@ main,.foot{position:relative;z-index:1}
   font-size:clamp(15px,1.55vw,18.5px);
   line-height:2.05;font-weight:300;color:var(--bone-2);
 }
+.about__text+.about__text{margin-top:clamp(9px,1.1vw,15px)}
 .about__stat{
   margin:clamp(20px,2.8vw,28px) 0 0;
   display:inline-flex;align-items:center;gap:14px;
