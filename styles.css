@@ -585,6 +585,8 @@ main,.foot{position:relative;z-index:1}
   .hero__h1{flex-direction:column;align-items:center;gap:2px;font-size:36px;line-height:1.32}
   .hero__h1 .dot{display:block;font-size:14px;line-height:1;margin:1px 0;opacity:1}
   .hero__statue{width:min(300px,80vw);margin-top:24px}
+  /* lift the figure a little on phones so the cloak's hem clears the sub line */
+  .hero__statue img{top:-20.8%}
   .hero__sub{font-size:12.5px;line-height:1.8;margin-top:-4px}
   .btn{padding:13px 26px;font-size:13px;margin-top:22px}
   .slots{grid-template-columns:1fr}
