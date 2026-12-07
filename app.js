@@ -88,9 +88,9 @@
   var ADS = [
     { title: 'إعلان مركز سينان الجراحي', src: 'ads-1.mp4', poster: 'ads-1.jpg', en: 'Sinan Surgical Center ad' },
     { title: 'إعلان R3 بلايستيشن — فرشوط', src: 'ads-2.mp4', poster: 'ads-2.jpg', en: 'R3 Playstation — Farshout' },
-    { title: 'إعلان ALIENZ للسيارات', src: 'ads-3.mp4', poster: 'ads-3.jpg', en: 'ALIENZ cars ad' },
+    { title: 'إعلان ALIENZ — معرض سيارات كهربائية', src: 'ads-3.mp4', poster: 'ads-3.jpg', en: 'ALIENZ — electric car showroom' },
     { title: 'إعلان بورجي جروب', src: 'ads-4.mp4', poster: 'ads-4.jpg', en: 'Borgy Group ad' },
-    { title: 'إعلان أباجورات خشب مضيئة', src: 'ads-5.mp4', poster: 'ads-5.jpg', en: 'Lit wooden lamps ad' },
+    { title: 'إعلان أباجورات خشب مضيئة (السعودية)', src: 'ads-5.mp4', poster: 'ads-5.jpg', en: 'Lit wooden lamps ad (Saudi Arabia)' },
     { title: 'إعلان ELGABRY لقطع غيار السيارات', src: 'ads-6.mp4', poster: 'ads-6.jpg', en: 'ELGABRY auto parts ad' }
   ];
   function renderAds() {
