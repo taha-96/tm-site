@@ -597,3 +597,25 @@ main,.foot{position:relative;z-index:1}
   .hero__statue,.hero__wall,.hero__ghost,.chapter__wall{will-change:auto;transform:none!important}
   .dust{display:none}
 }
+
+/* ---------- about ---------- */
+
+.about__body{max-width:760px}
+.about__text{
+  margin:0;
+  font-size:clamp(15px,1.55vw,18.5px);
+  line-height:2.05;font-weight:300;color:var(--bone-2);
+}
+.about__stat{
+  margin:clamp(20px,2.8vw,28px) 0 0;
+  display:inline-flex;align-items:center;gap:14px;
+  font-family:'Kufi',sans-serif;font-weight:500;
+  font-size:clamp(12px,1.3vw,13.5px);
+  color:var(--gold);letter-spacing:.02em;
+}
+.about__stat::before{
+  content:'';display:block;flex:0 0 auto;
+  width:clamp(26px,4vw,44px);height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+[dir="rtl"] .about__stat::before{background:linear-gradient(270deg,transparent,var(--gold))}
