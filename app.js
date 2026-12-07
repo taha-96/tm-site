@@ -147,10 +147,14 @@
   }
   renderAds();
 
-  /* ---------------- report videos ----------------
-     One line per report: { title: '...', src: 'reports-1.mp4', poster: 'reports-1.jpg', en: 'English title (optional)' }
-     Empty array = the section and its nav link stay hidden. */
-  var REPORTS = [];
+  /* ---------------- press reports (video) ----------------
+     One line per report: { title: '...', src: 'rep-1.mp4', poster: 'rep-1.jpg', en: 'English title (optional)' }
+     Same card and single-player behaviour as the ads. Empty array = section and nav link stay hidden. */
+  var REPORTS = [
+    { title: 'نتنياهو وواشنطن.. من الدعم اللوجيستي إلى قصف المفاعلات النووية', src: 'rep-1.mp4', poster: 'rep-1.jpg', en: 'Netanyahu and Washington: from US support to the nuclear strikes' },
+    { title: 'وداعًا الفنان الكبير عبد العزيز مخيون (1946 – 2026)', src: 'rep-2.mp4', poster: 'rep-2.jpg', en: 'Farewell to Abdel Aziz Makhion (1946 – 2026)' },
+    { title: 'وداعًا صوت الدراما العربية — عبد الرحمن أبو زهرة (1934 – 2026)', src: 'rep-3.mp4', poster: 'rep-3.jpg', en: 'Farewell to the voice of Arabic drama — Abdel Rahman Abu Zahra (1934 – 2026)' }
+  ];
   function renderReports() {
     var sec = document.getElementById('reports');
     var grid = document.getElementById('reports-grid');
