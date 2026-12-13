@@ -19,8 +19,8 @@
     },
     en: {
       read: 'Read the article',
-      title: 'Taha El-Hammamey — Journalist & Director',
-      desc: 'Journalist and director. In journalism since 2018, with articles and reports in Dar Al-Hilal, and in Egyptian media since 2019. Specialising in directing, editing and investigative reporting.',
+      title: 'TM — Writing · Directing · Creativity',
+      desc: 'TM — writing, directing and creativity, plus news reporting and investigative journalism.',
       year: '2026',
       arrow: '→',
       toggle: 'التبديل إلى العربية'
@@ -35,8 +35,8 @@
      One line per article: { title: '...', desc: '...', url: 'https://...' }
      Empty array = the section and its nav link stay hidden. */
   var ARTICLES = [
-    { title: 'الجميع يعلن النصر.. من يدفع الثمن الحقيقي للصراع الأمريكي–الإيراني؟', en: 'Everyone Declares Victory: Who Really Pays for the US-Iran Conflict?', url: 'https://darelhilal.com/News/3216517.aspx' },
-    { title: 'اغتيالات وانهيار مفاوضات.. كيف تحولت الحرب الأمريكية الإيرانية إلى صراع مفتوح؟', en: 'Assassinations and Collapsed Talks: How the US-Iran War Became an Open Conflict', url: 'https://darelhilal.com/News/3222417.aspx' }
+    { title: 'الجميع يعلن النصر.. من يدفع الثمن الحقيقي للصراع الأمريكي–الإيراني؟', url: 'https://darelhilal.com/News/3216517.aspx' },
+    { title: 'اغتيالات وانهيار مفاوضات.. كيف تحولت الحرب الأمريكية الإيرانية إلى صراع مفتوح؟', url: 'https://darelhilal.com/News/3222417.aspx' }
   ];
   function renderArticles() {
     var sec = document.getElementById('articles');
@@ -62,7 +62,7 @@
       n.textContent = ('0' + (i + 1)).slice(-2);
       var t = document.createElement('span');
       t.className = 'art__title';
-      t.textContent = (LANG === 'en' && a.en) ? a.en : (a.title || '');
+      t.textContent = a.title || '';
       el.appendChild(n);
       el.appendChild(t);
       if (a.desc) {
