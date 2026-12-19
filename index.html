@@ -29,6 +29,7 @@
 <link rel="preload" as="font" type="font/woff2" href="kufi-700.woff2" crossorigin>
 <script>(function(){var d=document.documentElement;d.className+=" js";var l=null;try{l=localStorage.getItem("tm-lang")}catch(e){}var m=/[?&]lang=(ar|en)/.exec(location.search);if(m)l=m[1];if(l!=="en"&&l!=="ar")l="ar";d.lang=l;d.dir=(l==="ar"?"rtl":"ltr");d.setAttribute("data-lang",l);})();</script>
 <link rel="stylesheet" href="styles.css?v=20261207-23">
+<link rel="stylesheet" href="apps.css?v=1">
 </head>
 <body>
 
@@ -41,6 +42,7 @@
     <a href="#work" data-en="Documentary">وثائقي</a>
     <a class="nav__reports" href="#reports" data-en="Reports" hidden>تقارير</a>
     <a class="nav__ads" href="#ads" data-en="Ads" hidden>إعلانات</a>
+    <a class="nav__apps" href="#apps" data-en="Apps">تطبيقات</a>
     <a href="#services" data-en="Services">الخدمات</a>
     <a class="nav__articles" href="#articles" data-en="Articles" hidden>المقالات</a>
     <a href="#contact" data-en="Contact">تواصل</a>
@@ -171,6 +173,48 @@
     </div>
 
     <div class="works" id="ads-grid"></div>
+  </section>
+
+  <section class="section apps" id="apps">
+    <div class="head reveal">
+      <h2 data-en="Apps">تطبيقات</h2>
+      <span class="head__note" data-en="Android · 2026">أندرويد · ٢٠٢٦</span>
+    </div>
+
+    <div class="apps__intro reveal" style="--d:.04s">
+      <div class="apps__id">
+        <div class="apps__mark"><img src="app-icon.png" alt="أيقونة تطبيق الهمامي الإخباري" width="210" height="210" loading="lazy"></div>
+        <div class="apps__copy">
+          <h3 class="apps__name" data-en="El-Hammamey News">الهمامي الإخباري</h3>
+          <p class="apps__line" data-en="An Arabic news app I built from scratch: idea, design and code.">تطبيق أخبار عربي بنيته من الصفر (فكرة وتصميم وكود).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="apps__stagewrap reveal" style="--d:.1s">
+      <div class="apps__stage">
+        <div class="apps__pair">
+          <figure class="phone">
+            <div class="phone__frame"><img class="phone__screen" src="app-sharq-day.png" alt="شاشة التطبيق: قسم الشرق الأوسط، الوضع النهاري" width="780" height="1688" loading="lazy"></div>
+            <figcaption class="phone__cap" data-en="Middle East · Day">شرق أوسط · نهار</figcaption>
+          </figure>
+          <figure class="phone">
+            <div class="phone__frame"><img class="phone__screen" src="app-egypt-day.png" alt="شاشة التطبيق: قسم مصر، الوضع النهاري" width="780" height="1688" loading="lazy"></div>
+            <figcaption class="phone__cap" data-en="Egypt · Day">مصر · نهار</figcaption>
+          </figure>
+        </div>
+        <div class="apps__pair">
+          <figure class="phone">
+            <div class="phone__frame"><img class="phone__screen" src="app-sharq-night.png" alt="شاشة التطبيق: قسم الشرق الأوسط، الوضع الليلي" width="780" height="1688" loading="lazy"></div>
+            <figcaption class="phone__cap" data-en="Middle East · Night">شرق أوسط · ليل</figcaption>
+          </figure>
+          <figure class="phone">
+            <div class="phone__frame"><img class="phone__screen" src="app-egypt-night.png" alt="شاشة التطبيق: قسم مصر، الوضع الليلي" width="780" height="1688" loading="lazy"></div>
+            <figcaption class="phone__cap" data-en="Egypt · Night">مصر · ليل</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="section services" id="services">
