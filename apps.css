@@ -37,16 +37,11 @@
 
 .apps__mark{
   flex:0 0 auto;
-  width:70px;height:70px;border-radius:50%;
-  display:grid;place-items:center;padding:5px;
-  background:radial-gradient(circle at 50% 34%,rgba(200,161,90,.2),rgba(8,7,10,.2) 72%);
-  box-shadow:
-    inset 0 0 0 1px rgba(200,161,90,.36),
-    0 0 0 1px rgba(200,161,90,.1),
-    0 10px 26px rgba(0,0,0,.6),
-    0 0 36px rgba(200,161,90,.14);
+  height:clamp(78px,6.6vw,94px);width:auto;
+  display:block;padding:0;border-radius:0;background:none;box-shadow:none;
+  filter:drop-shadow(0 10px 20px rgba(0,0,0,.62)) drop-shadow(0 0 26px rgba(200,161,90,.16));
 }
-.apps__mark img{width:100%;height:100%;border-radius:50%;display:block}
+.apps__mark img{height:100%;width:auto;border-radius:0;display:block}
 .apps__name{
   margin:0;
   font-family:'Kufi',sans-serif;font-weight:700;
@@ -122,7 +117,7 @@
   .phone__frame{padding:5px;border-radius:22px}
   .phone__screen{border-radius:17px}
   .phone__cap{font-size:10.5px;margin-top:12px}
-  .apps__mark{width:58px;height:58px}
+  .apps__mark{height:80px}
   .apps__name{font-size:22px}
   .apps__line{font-size:14px;line-height:1.9}
 }
