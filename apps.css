@@ -149,19 +149,7 @@
 /* the second app sits under the first, same rhythm, a step apart */
 .apps__intro--next{margin-top:clamp(40px,4.6vw,62px)}
 
-/* three screens instead of four, filling the row evenly */
-.apps__stage--three{
-  grid-template-columns:repeat(3,1fr);
-  gap:clamp(12px,1.4vw,20px);
-  border-bottom:0;padding-bottom:0;
-}
-@media (max-width:1080px){
-  .apps__stage--three{gap:14px}
-}
-@media (max-width:700px){
-  .apps__stage--three{grid-template-columns:1fr 1fr;gap:14px}
-  .apps__stage--three .phone:nth-child(3){grid-column:1 / -1;width:calc(50% - 7px);margin-inline:auto}
-}
+/* four screens in two pairs, exactly like the first app: two by two on desktop, two per row on a phone */
 
 /* the emblem and the fingerprint share one column width, so both apps' text starts on the same line */
 .apps__intro--next .apps__mark{
