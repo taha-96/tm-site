@@ -462,8 +462,8 @@
     var dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.5);
     var W = 0, H = 0, cx = 0, cy = 0, ASPECT = 1;
     var FOCAL = (mobile ? 420 : 640) * dpr;   /* focal length, device px */
-    var ZNEAR = 0.62, ZFAR = 4.6;             /* camera sits at z = 0 */
-    var COUNT = mobile ? 90 : 270;
+    var ZNEAR = 0.75, ZFAR = 4.4;             /* camera sits at z = 0 */
+    var COUNT = mobile ? 78 : 225;
     var parts = [], rafId = 0, lastTs = 0, t = 0;
 
     /* pre-rendered soft sprites: the frame loop never blurs or builds strings */
@@ -508,18 +508,28 @@
     }
 
     function spawn(p, far) {
-      p.x = (Math.random() * 2 - 1) * 1.35 * (ASPECT > 1 ? ASPECT : 1);
-      p.y = (Math.random() * 2 - 1) * 1.35;
-      p.z = far ? ZFAR * (0.72 + Math.random() * 0.28) : ZNEAR + Math.pow(Math.random(), 1.7) * (ZFAR - ZNEAR);
+      /* depth first, then a position inside the frame at that depth: with a
+         perspective divide, a mote placed in a flat world box starts far
+         outside the viewport when it is near the camera */
+      p.z = far ? ZFAR * (0.72 + Math.random() * 0.28)
+                : ZNEAR + Math.pow(Math.random(), 0.85) * (ZFAR - ZNEAR);
+      var s0 = FOCAL / p.z;
+      var mx = (W * 0.5 + 24 * dpr) / s0, my = (H * 0.5 + 24 * dpr) / s0;
+      p.x = (Math.random() * 2 - 1) * mx;
+      p.y = (Math.random() * 2 - 1) * my;
       p.r = 0.0045 + Math.pow(Math.random(), 1.8) * 0.012;  /* world radius: fine dust, the near ones read soft */
-      p.vx = (Math.random() - 0.5) * 0.045;            /* world drift / s */
-      p.vy = (Math.random() - 0.5) * 0.05;
-      p.vz = 0.045 + Math.random() * 0.075;            /* approach speed, z / s */
+      /* drift is quoted on screen (px / s) and projected back through depth in
+         the frame loop, so a far mote travels as far as a near one */
+      var ang = Math.random() * 6.2832, sp = (9 + Math.random() * 11) * dpr;
+      p.vsx = Math.cos(ang) * sp;
+      p.vsy = Math.sin(ang) * sp;
+      p.vk = 0.012 + Math.random() * 0.016;            /* approach rate, 1 / s (exponential in z) */
       p.a = 0.55 + Math.random() * 0.45;
       p.ph = Math.random() * 6.2832;
       p.tw = 0.5 + Math.random() * 1.6;                /* twinkle rate */
       p.blue = Math.random() < 0.16;                   /* a few cold motes */
       p._jump = true;                                  /* teleport: not motion */
+      p._fade = far ? 0 : 1;                           /* recycled motes fade in */
       return p;
     }
     function seed() {
@@ -529,9 +539,12 @@
       for (var j = 0; j < (mobile ? 2 : 3); j++) {
         var b = spawn({}, false);
         b.z = ZNEAR + Math.random() * 0.55;
+        var s1 = FOCAL / b.z;
+        b.x = (Math.random() * 2 - 1) * (W * 0.5 + 24 * dpr) / s1;
+        b.y = (Math.random() * 2 - 1) * (H * 0.5 + 24 * dpr) / s1;
         b.r = 0.013 + Math.random() * 0.009;
         b.a = 0.16 + Math.random() * 0.14;
-        b.vz *= 0.4;
+        b.vk *= 0.4;
         parts.push(b);
       }
     }
@@ -606,20 +619,31 @@
 
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
-        p.z -= p.vz * dt;
+        p.z -= p.vk * p.z * dt;                               /* gentle, never-ending approach */
         if (p.z < ZNEAR) { spawn(p, true); }
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        if (p.y > 1.7) { p.y -= 3.4; p.x = (Math.random() * 2 - 1) * 1.35 * (ASPECT > 1 ? ASPECT : 1); p._jump = true; }
-        else if (p.y < -1.7) { p.y += 3.4; p.x = (Math.random() * 2 - 1) * 1.35 * (ASPECT > 1 ? ASPECT : 1); p._jump = true; }
-        if (p.x > 1.7 * ASPECT) { p.x -= 3.4 * ASPECT; p._jump = true; }
-        else if (p.x < -1.7 * ASPECT) { p.x += 3.4 * ASPECT; p._jump = true; }
 
         var s = FOCAL / p.z;                                  /* px per world unit */
         var par = REF_Z / p.z;                                /* nearer layers drift more */
-        if (par > 1.6) par = 1.6; else if (par < 0.4) par = 0.4;
+        if (par > 1.45) par = 1.45; else if (par < 0.55) par = 0.55;
+        /* screen drift held constant through depth; x / y are world units */
+        p.x += (p.vsx * par) * dt * p.z / FOCAL;
+        p.y += (p.vsy * par) * dt * p.z / FOCAL;
+
         var sx = cx + (p.x - camX) * s;
         var sy = cy + (p.y - camY) * s + flowPx * par;
+        /* the perspective divide always pushes outward, so a mote that leaves the
+           frame would only sit outside it: recycle it as fresh dust instead */
+        if (sx < -8 || sx > W + 8 || sy < -8 || sy > H + 8) {
+          spawn(p, false);
+          p._fade = 0;
+          s = FOCAL / p.z;
+          par = REF_Z / p.z;
+          if (par > 1.45) par = 1.45; else if (par < 0.55) par = 0.55;
+          sx = cx + (p.x - camX) * s;
+          sy = cy + (p.y - camY) * s + flowPx * par;
+          p._jump = true;
+        }
+        if (p._fade < 1) { p._fade += dt * 2; if (p._fade > 1) p._fade = 1; }
         if (p._sy !== undefined && !p._jump) {
           var mv = (sy - p._sy) / dt;
           if (mv < 0) mv = -mv;
@@ -640,6 +664,7 @@
         var inv = 1 - zt;
         var a = p.a * (0.10 + 0.90 * inv * Math.sqrt(inv));
         a *= 0.74 + 0.26 * Math.sin(t * p.tw + p.ph);
+        if (p._fade < 1) a *= p._fade;
         if (a < 0.012) continue;
         if (a > 1) a = 1;
         ctx.globalAlpha = a;
@@ -658,7 +683,7 @@
         mobile = window.innerWidth < 760;
         dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.5);
         FOCAL = (mobile ? 420 : 640) * dpr;
-        COUNT = mobile ? 84 : 210;
+        COUNT = mobile ? 78 : 225;
         size();
         if (wasMobile !== mobile) seed();
         window.__dust.count = COUNT;
