@@ -209,6 +209,160 @@
   }
   renderReports();
 
+  /* ---------------- infographics ----------------
+     One line per design: { src: 'assets/infographic/x.jpg', ar: 'Arabic label', en: 'English label' }
+     Empty array = the section and its nav link stay hidden. */
+  var INFOGRAPHICS = [
+    { src: 'assets/infographic/1-egyptian-fruit.jpg', ar: 'إنفوجرافيك: الفاكهة المصرية', en: 'Infographic: Egyptian fruit' },
+    { src: 'assets/infographic/2-hajj-map.jpg', ar: 'إنفوجرافيك: خريطة الحج', en: 'Infographic: the Hajj map' },
+    { src: 'assets/infographic/3-el-tabei.jpg', ar: 'إنفوجرافيك: محمد التابعي', en: 'Infographic: Mohamed El-Tabei' },
+    { src: 'assets/infographic/4-amal-donkol.jpg', ar: 'إنفوجرافيك: أمل دنقل', en: 'Infographic: Amal Donkol' },
+    { src: 'assets/infographic/5-adha-prices.jpg', ar: 'إنفوجرافيك: أسعار الأضاحي', en: 'Infographic: prices of the Eid sacrifices' },
+    { src: 'assets/infographic/6-somaliland.jpg', ar: 'إنفوجرافيك: أرض الصومال', en: 'Infographic: Somaliland' },
+    { src: 'assets/infographic/7-education.jpg', ar: 'إنفوجرافيك: التربية والتعليم', en: 'Infographic: education' },
+    { src: 'assets/infographic/8-zamalek-masry.jpg', ar: 'إنفوجرافيك: الزمالك والمصري', en: 'Infographic: Zamalek and El-Masry' }
+  ];
+
+  function renderInfographics() {
+    var sec = document.getElementById('infographics');
+    var grid = document.getElementById('ig-grid');
+    var navLink = document.querySelector('.nav__infographics');
+    if (!sec || !grid) return;
+    grid.innerHTML = '';
+    if (!INFOGRAPHICS.length) {
+      sec.hidden = true;
+      if (navLink) navLink.hidden = true;
+      return;
+    }
+    for (var i = 0; i < INFOGRAPHICS.length; i++) {
+      var it = INFOGRAPHICS[i] || {};
+      var card = document.createElement('article');
+      card.className = 'ig-card reveal';
+      card.style.setProperty('--d', (0.03 + i * 0.05) + 's');
+      var btn = document.createElement('button');
+      btn.className = 'ig-card__btn';
+      btn.type = 'button';
+      btn.setAttribute('data-ig', i);
+      btn.setAttribute('data-ar-aria', 'عرض بالحجم الكامل: ' + (it.ar || ''));
+      btn.setAttribute('data-en-aria', 'View full size: ' + (it.en || it.ar || ''));
+      btn.setAttribute('aria-label', 'عرض بالحجم الكامل: ' + (it.ar || ''));
+      i18nAria.push(btn);
+      var img = document.createElement('img');
+      img.src = it.src || '';
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      var zoom = document.createElement('span');
+      zoom.className = 'ig-card__zoom';
+      zoom.setAttribute('aria-hidden', 'true');
+      btn.appendChild(img);
+      btn.appendChild(zoom);
+      card.appendChild(btn);
+      grid.appendChild(card);
+      if (revealReady) { if (io) io.observe(card); else card.classList.add('is-in'); }
+    }
+    sec.hidden = false;
+    if (navLink) navLink.hidden = false;
+  }
+  renderInfographics();
+
+  /* ---------------- infographic viewer (lightbox) ---------------- */
+  var lb = document.getElementById('ig-lb');
+  var lbImg = document.getElementById('ig-lb-img');
+  var lbCount = document.getElementById('ig-lb-count');
+  var lbIndex = 0, lbLastFocus = null, lbTimer = 0;
+
+  function pad2(n) { return ('0' + n).slice(-2); }
+  function updateLbAlt() {
+    if (!lbImg || !INFOGRAPHICS.length) return;
+    var it = INFOGRAPHICS[lbIndex] || {};
+    lbImg.alt = (LANG === 'en') ? (it.en || it.ar || '') : (it.ar || '');
+  }
+  function lbShow(i) {
+    if (!INFOGRAPHICS.length || !lbImg) return;
+    lbIndex = (i + INFOGRAPHICS.length) % INFOGRAPHICS.length;
+    lbImg.src = INFOGRAPHICS[lbIndex].src || '';
+    updateLbAlt();
+    if (lbCount) lbCount.textContent = pad2(lbIndex + 1) + ' / ' + pad2(INFOGRAPHICS.length);
+    /* warm the neighbours so the next swipe lands on a loaded picture */
+    [-1, 1].forEach(function (d) {
+      var n = INFOGRAPHICS[(lbIndex + d + INFOGRAPHICS.length) % INFOGRAPHICS.length];
+      if (n) { var pre = new Image(); pre.src = n.src; }
+    });
+  }
+  function lbOpen(i) {
+    if (!lb) return;
+    clearTimeout(lbTimer);
+    lbLastFocus = document.activeElement;
+    lbShow(i);
+    var sbw = window.innerWidth - docEl.clientWidth;
+    docEl.style.setProperty('--ig-sbw', (sbw > 0 ? sbw : 0) + 'px');
+    lb.hidden = false;
+    docEl.classList.add('ig-lock');
+    /* force a reflow so the fade starts from the closed state (no rAF: it must
+       also work when the page is in a background tab or a frame) */
+    void lb.offsetWidth;
+    lb.classList.add('is-open');
+    var c = document.getElementById('ig-lb-close');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) { c.focus(); } }
+  }
+  function lbClose() {
+    if (!lb || lb.hidden) return;
+    lb.classList.remove('is-open');
+    docEl.classList.remove('ig-lock');
+    lbTimer = setTimeout(function () {
+      lb.hidden = true;
+      if (lbImg) lbImg.removeAttribute('src');
+    }, 300);
+    if (lbLastFocus && lbLastFocus.focus) {
+      try { lbLastFocus.focus({ preventScroll: true }); } catch (e) { lbLastFocus.focus(); }
+    }
+  }
+  if (lb) {
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      var btn = t && t.closest ? t.closest('.ig-card__btn') : null;
+      if (btn && btn.getAttribute('data-ig') !== null) {
+        lbOpen(parseInt(btn.getAttribute('data-ig'), 10) || 0);
+      }
+    });
+    var lbCloseBtn = document.getElementById('ig-lb-close');
+    var lbPrev = document.getElementById('ig-lb-prev');
+    var lbNext = document.getElementById('ig-lb-next');
+    if (lbCloseBtn) lbCloseBtn.addEventListener('click', lbClose);
+    if (lbPrev) lbPrev.addEventListener('click', function () { lbShow(lbIndex - 1); });
+    if (lbNext) lbNext.addEventListener('click', function () { lbShow(lbIndex + 1); });
+    lb.addEventListener('click', function (e) {
+      if (e.target === lb || (e.target.classList && e.target.classList.contains('ig-lb__stage'))) lbClose();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      var k = e.key;
+      if (k === 'Escape' || k === 'Esc') { lbClose(); return; }
+      var rtl = docEl.dir === 'rtl';
+      if (k === 'ArrowRight') { lbShow(lbIndex + (rtl ? -1 : 1)); e.preventDefault(); }
+      else if (k === 'ArrowLeft') { lbShow(lbIndex + (rtl ? 1 : -1)); e.preventDefault(); }
+      else if (k === 'Home') { lbShow(0); e.preventDefault(); }
+      else if (k === 'End') { lbShow(INFOGRAPHICS.length - 1); e.preventDefault(); }
+    });
+    var tX = 0, tY = 0, tracking = false;
+    lb.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      tracking = true; tX = e.touches[0].clientX; tY = e.touches[0].clientY;
+    }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (!tracking) return;
+      tracking = false;
+      var t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
+      var dx = t.clientX - tX, dy = t.clientY - tY;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      var rtl = docEl.dir === 'rtl';
+      var forward = rtl ? dx > 0 : dx < 0;
+      lbShow(lbIndex + (forward ? 1 : -1));
+    }, { passive: true });
+  }
+
   function applyLang(l) {
     LANG = (l === 'en') ? 'en' : 'ar';
     var c = COPY[LANG];
@@ -234,6 +388,7 @@
     var lb = document.querySelector('.lang');
     if (lb) lb.setAttribute('aria-label', c.toggle);
     renderArticles();
+    updateLbAlt();
     try { localStorage.setItem(LANG_KEY, LANG); } catch (e) {}
   }
 

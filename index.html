@@ -30,6 +30,7 @@
 <script>(function(){var d=document.documentElement;d.className+=" js";var l=null;try{l=localStorage.getItem("tm-lang")}catch(e){}var m=/[?&]lang=(ar|en)/.exec(location.search);if(m)l=m[1];if(l!=="en"&&l!=="ar")l="ar";d.lang=l;d.dir=(l==="ar"?"rtl":"ltr");d.setAttribute("data-lang",l);})();</script>
 <link rel="stylesheet" href="styles.css?v=20261227-01">
 <link rel="stylesheet" href="apps.css?v=2">
+<link rel="stylesheet" href="infographic.css?v=1">
 </head>
 <body>
 
@@ -41,6 +42,7 @@
     <a href="#about" data-en="About">عني</a>
     <a href="#work" data-en="Documentary">وثائقي</a>
     <a class="nav__reports" href="#reports" data-en="Reports" hidden>تقارير</a>
+    <a class="nav__infographics" href="#infographics" data-en="Infographics" hidden>إنفوجرافيك</a>
     <a class="nav__ads" href="#ads" data-en="Ads" hidden>إعلانات</a>
     <a class="nav__apps" href="#apps" data-en="Apps">تطبيقات</a>
     <a href="#services" data-en="Services">الخدمات</a>
@@ -165,6 +167,14 @@
     </div>
 
     <div class="works" id="reports-grid"></div>
+  </section>
+
+  <section class="section infographics" id="infographics" hidden>
+    <div class="head reveal">
+      <h2 data-en="Infographics">إنفوجرافيك</h2>
+    </div>
+
+    <div class="ig-grid" id="ig-grid"></div>
   </section>
 
   <section class="section ads" id="ads" hidden>
@@ -314,6 +324,20 @@
 
 <canvas class="dust" aria-hidden="true"></canvas>
 
-<script src="app.js?v=20261227-01" defer></script>
+<div class="ig-lb" id="ig-lb" role="dialog" aria-modal="true" aria-label="عرض التصميم بالحجم الكامل" data-en-aria="View the design full size" hidden>
+  <div class="ig-lb__bar">
+    <span class="ig-lb__count" id="ig-lb-count" aria-hidden="true">01 / 08</span>
+    <button class="ig-lb__btn ig-lb__close" type="button" id="ig-lb-close" aria-label="إغلاق" data-en-aria="Close"><span class="ig-lb__x" aria-hidden="true"></span></button>
+  </div>
+  <div class="ig-lb__stage" id="ig-lb-stage">
+    <button class="ig-lb__btn ig-lb__nav ig-lb__nav--prev" type="button" id="ig-lb-prev" aria-label="السابق" data-en-aria="Previous"><svg class="ig-lb__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <img class="ig-lb__img" id="ig-lb-img" alt="">
+    <button class="ig-lb__btn ig-lb__nav ig-lb__nav--next" type="button" id="ig-lb-next" aria-label="التالي" data-en-aria="Next"><svg class="ig-lb__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4.5 16.5 12 9 19.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div>
+
+
+
+<script src="app.js?v=20261229-01" defer></script>
 </body>
 </html>

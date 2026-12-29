@@ -1,0 +1,165 @@
+/* ---------- infographics (new section) ---------- */
+
+.infographics{position:relative;isolation:isolate}
+
+/* four across on a desktop, two on a tablet, one on a phone */
+.ig-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:clamp(14px,1.6vw,22px);
+}
+
+.ig-card{margin:0}
+
+/* one frame for every design, whatever its own proportions:
+   the picture sits inside it whole, never cropped */
+.ig-card__btn{
+  position:relative;display:block;width:100%;padding:0;
+  aspect-ratio:3/4;
+  border:1px solid var(--gold-line);
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(200,161,90,.07),transparent 62%),
+    #0b090a;
+  cursor:zoom-in;
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+  transition:border-color .5s var(--ease),transform .6s var(--ease),box-shadow .6s var(--ease);
+}
+.ig-card__btn img{
+  width:100%;height:100%;
+  padding:clamp(7px,.65vw,11px);
+  object-fit:contain;
+  object-position:50% 50%;
+  filter:saturate(.97);
+  transition:filter .5s ease;
+}
+.ig-card__btn:hover,.ig-card__btn:focus-visible{
+  border-color:rgba(200,161,90,.5);
+  transform:translateY(-3px);
+  box-shadow:0 22px 38px -26px rgba(0,0,0,.95),inset 0 0 0 1px rgba(200,161,90,.1);
+}
+.ig-card__btn:hover img,.ig-card__btn:focus-visible img{filter:saturate(1.02) brightness(1.05)}
+.ig-card__btn:focus-visible{outline:1px solid rgba(200,161,90,.7);outline-offset:3px}
+
+/* the quiet "open it" mark, only on hover or focus */
+.ig-card__zoom{
+  position:absolute;inset-block-start:10px;inset-inline-end:10px;
+  width:30px;height:30px;border-radius:50%;
+  border:1px solid rgba(200,161,90,.55);
+  background:rgba(8,7,10,.62);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;transform:scale(.86);
+  pointer-events:none;
+  transition:opacity .4s ease,transform .45s var(--ease);
+}
+.ig-card__zoom::before,.ig-card__zoom::after{
+  content:'';position:absolute;inset:0;margin:auto;
+  background:var(--gold);border-radius:2px;
+}
+.ig-card__zoom::before{width:11px;height:1px}
+.ig-card__zoom::after{width:1px;height:11px}
+.ig-card__btn:hover .ig-card__zoom,.ig-card__btn:focus-visible .ig-card__zoom{opacity:1;transform:none}
+@media (hover:none){.ig-card__zoom{opacity:.85;transform:none}}
+
+@media (max-width:1080px){
+  .ig-grid{grid-template-columns:repeat(2,1fr);gap:clamp(12px,2vw,18px)}
+}
+@media (max-width:600px){
+  .ig-grid{grid-template-columns:1fr;gap:clamp(14px,4vw,20px)}
+  .ig-card__btn img{padding:8px}
+}
+
+/* ---------- the full-size viewer ---------- */
+
+html.ig-lock{overflow:hidden}
+html.ig-lock body{padding-inline-end:var(--ig-sbw,0px)}
+
+.ig-lb{
+  position:fixed;inset:0;z-index:90;
+  display:flex;flex-direction:column;
+  padding:clamp(8px,1.6vw,18px);
+  background:rgba(6,5,7,.965);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  opacity:0;
+  transition:opacity .3s ease;
+}
+.ig-lb[hidden]{display:none}
+.ig-lb.is-open{opacity:1}
+
+.ig-lb__bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:14px;
+  flex:0 0 auto;
+  padding-block-end:clamp(6px,1vw,10px);
+}
+.ig-lb__count{
+  font-family:'Kufi',sans-serif;font-weight:500;
+  font-size:12px;letter-spacing:.16em;
+  color:rgba(200,161,90,.8);
+  direction:ltr;
+}
+
+.ig-lb__btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:clamp(36px,3.4vw,44px);height:clamp(36px,3.4vw,44px);
+  padding:0;border-radius:50%;
+  border:1px solid rgba(200,161,90,.45);
+  background:rgba(8,7,10,.6);
+  color:var(--gold);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:border-color .35s ease,background .35s ease,transform .35s var(--ease);
+}
+.ig-lb__btn:hover,.ig-lb__btn:focus-visible{border-color:var(--gold);background:rgba(146,32,34,.34)}
+.ig-lb__btn:active{transform:scale(.94)}
+
+.ig-lb__x{position:relative;display:block;width:13px;height:13px}
+.ig-lb__x::before,.ig-lb__x::after{
+  content:'';position:absolute;inset:0;margin:auto;
+  width:13px;height:1.5px;background:currentColor;border-radius:2px;
+}
+.ig-lb__x::before{transform:rotate(45deg)}
+.ig-lb__x::after{transform:rotate(-45deg)}
+
+.ig-lb__stage{
+  position:relative;flex:1 1 auto;min-height:0;
+  display:flex;align-items:center;justify-content:center;
+  padding-inline:clamp(0px,4vw,60px);
+}
+.ig-lb__img{
+  max-width:100%;
+  max-height:calc(100vh - 132px);
+  max-height:calc(100dvh - 132px);
+  width:auto;height:auto;
+  border:1px solid var(--gold-line);
+  background:#0b090a;
+  box-shadow:0 40px 90px -44px #000;
+}
+
+.ig-lb__nav{position:absolute;inset-block-start:50%;transform:translateY(-50%)}
+.ig-lb__nav:active{transform:translateY(-50%) scale(.94)}
+.ig-lb__nav--prev{inset-inline-start:clamp(0px,1vw,10px)}
+.ig-lb__nav--next{inset-inline-end:clamp(0px,1vw,10px)}
+
+.ig-lb__chev{display:block;width:20px;height:20px;color:currentColor}
+/* the arrows follow the reading direction: in Arabic "previous" is the one on the right */
+[dir="rtl"] .ig-lb__chev{transform:scaleX(-1)}
+
+@media (max-width:600px){
+  .ig-lb{padding:10px}
+  .ig-lb__stage{padding-inline:0}
+  .ig-lb__img{max-height:calc(100vh - 104px);max-height:calc(100dvh - 104px)}
+  .ig-lb__nav--prev{inset-inline-start:-2px}
+  .ig-lb__nav--next{inset-inline-end:-2px}
+  .ig-lb__btn{width:40px;height:40px}
+}
+
+/* one more item in the nav: on the narrowest phones it needs a hair less room */
+@media (max-width:430px){
+  .links{font-size:10px;gap:3px}
+  .links .lang{font-size:9.5px;gap:3px}
+}
+@media (max-width:380px){
+  .links{font-size:9.5px;gap:2px}
+  .links .lang{font-size:9px;gap:2px}
+}
