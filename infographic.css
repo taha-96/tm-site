@@ -158,12 +158,8 @@ html.ig-lock body{padding-inline-end:var(--ig-sbw,0px)}
   .ig-lb__btn{width:40px;height:40px}
 }
 
-/* one more item in the nav: on the narrowest phones it needs a hair less room */
-@media (max-width:430px){
-  .links{font-size:10px;gap:3px}
-  .links .lang{font-size:9.5px;gap:3px}
-}
-@media (max-width:380px){
-  .links{font-size:9.5px;gap:2px}
-  .links .lang{font-size:9px;gap:2px}
+/* one more item in the nav: on a phone the articles link steps out of the row
+   (the articles section itself stays on the page) */
+@media (max-width:560px){
+  .nav .nav__articles{display:none}
 }
