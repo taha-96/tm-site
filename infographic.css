@@ -70,9 +70,7 @@
   .ig-card__zoom{display:none}
   .ig-card__btn:hover,.ig-card__btn:focus-visible{transform:none;box-shadow:none}
 }
-@media (max-width:400px){
-  .ig-grid{gap:5px}
-}
+
 
 
 /* ---------- the full-size viewer ---------- */
