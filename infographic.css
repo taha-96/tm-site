@@ -160,6 +160,6 @@ html.ig-lock body{padding-inline-end:var(--ig-sbw,0px)}
 
 /* one more item in the nav: on a phone the articles link steps out of the row
    (the articles section itself stays on the page) */
-@media (max-width:560px){
+@media (max-width:660px){
   .nav .nav__articles{display:none}
 }
