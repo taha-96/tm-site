@@ -12,7 +12,8 @@
 .ig-card{margin:0}
 
 /* one frame for every design, whatever its own proportions:
-   the picture sits inside it whole, never cropped */
+   the picture fills the frame and is cropped here, never reshaped;
+   the full design is shown uncropped when it is opened */
 .ig-card__btn{
   position:relative;display:block;width:100%;padding:0;
   aspect-ratio:3/4;
@@ -28,7 +29,8 @@
 .ig-card__btn img{
   width:100%;height:100%;
   padding:clamp(7px,.65vw,11px);
-  object-fit:contain;
+  /* fill the frame: the grid crops to one size, the viewer shows it whole */
+  object-fit:cover;
   object-position:50% 50%;
   filter:saturate(.97);
   transition:filter .5s ease;
