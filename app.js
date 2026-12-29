@@ -266,6 +266,7 @@
   }
   renderInfographics();
 
+
   /* ---------------- infographic viewer (lightbox) ---------------- */
   var lb = document.getElementById('ig-lb');
   var lbImg = document.getElementById('ig-lb-img');
