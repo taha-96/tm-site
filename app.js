@@ -220,7 +220,7 @@
     { src: 'assets/infographic/5-adha-prices.jpg', ar: 'إنفوجرافيك: أسعار الأضاحي', en: 'Infographic: prices of the Eid sacrifices' },
     { src: 'assets/infographic/6-somaliland.jpg', ar: 'إنفوجرافيك: أرض الصومال', en: 'Infographic: Somaliland' },
     { src: 'assets/infographic/7-education.jpg', ar: 'إنفوجرافيك: التربية والتعليم', en: 'Infographic: education' },
-    { src: 'assets/infographic/8-zamalek-masry.jpg', ar: 'إنفوجرافيك: الزمالك والمصري', en: 'Infographic: Zamalek and El-Masry' }
+    { src: 'assets/infographic/8-us-cuba-relations.jpg', ar: 'إنفوجرافيك: العلاقات الأمريكية الكوبية', en: 'Infographic: U.S.–Cuba relations' }
   ];
 
   function renderInfographics() {
