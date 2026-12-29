@@ -672,3 +672,9 @@ main,.foot{position:relative;z-index:1}
   .links{gap:8px;font-size:11px}
   .links .lang{font-size:10.5px;gap:3px}
 }
+
+/* Keep the complete navigation inside the viewport across mid-sized screens. */
+@media (min-width:431px) and (max-width:590px){
+  .nav{padding-inline:clamp(4px,calc(15vw - 60.65px),30px)}
+  .links{gap:clamp(1px,calc(10vw - 42.1px),17.7px)}
+}
