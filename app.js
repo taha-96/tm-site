@@ -217,7 +217,7 @@
     { src: 'assets/infographic/2-hajj-map.jpg', ar: 'إنفوجرافيك: خريطة الحج', en: 'Infographic: the Hajj map' },
     { src: 'assets/infographic/3-el-tabei.jpg', ar: 'إنفوجرافيك: محمد التابعي', en: 'Infographic: Mohamed El-Tabei' },
     { src: 'assets/infographic/4-amal-donkol.jpg', ar: 'إنفوجرافيك: أمل دنقل', en: 'Infographic: Amal Donkol' },
-    { src: 'assets/infographic/5-adha-prices.jpg', ar: 'إنفوجرافيك: أسعار الأضاحي', en: 'Infographic: prices of the Eid sacrifices' },
+    { src: 'assets/infographic/5-adha-prices-2.jpg', ar: 'إنفوجرافيك: أسعار الأضاحي', en: 'Infographic: prices of the Eid sacrifices' },
     { src: 'assets/infographic/6-somaliland.jpg', ar: 'إنفوجرافيك: أرض الصومال', en: 'Infographic: Somaliland' },
     { src: 'assets/infographic/7-education.jpg', ar: 'إنفوجرافيك: التربية والتعليم', en: 'Infographic: education' },
     { src: 'assets/infographic/8-us-cuba-relations.jpg', ar: 'إنفوجرافيك: العلاقات الأمريكية الكوبية', en: 'Infographic: U.S.–Cuba relations' }
