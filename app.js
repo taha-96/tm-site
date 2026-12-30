@@ -12,7 +12,7 @@
     ar: {
       read: 'اقرأ المقال',
       title: 'طه أسعد الهمامي — صحفي ومخرج',
-      desc: 'صحفي ومخرج، عمل في الصحافة منذ ٢٠١٨، ونُشر له مقالات وتقارير في دار الهلال، وفي الإعلام المصري منذ ٢٠١٩. متخصص في الإخراج والمونتاج والتحقيقات الاستقصائية.',
+      desc: 'صحفي ومخرج، عمل في الصحافة منذ ٢٠١٨، ونُشر له مقالان في دار الهلال، وفي الإعلام المصري منذ ٢٠١٩. متخصص في الإخراج والمونتاج والتحقيقات الاستقصائية.',
       year: '٢٠٢٦',
       arrow: '←',
       toggle: 'Switch to English'
@@ -20,7 +20,7 @@
     en: {
       read: 'Read the article',
       title: 'Taha El-Hammamey — Journalist & Director',
-      desc: 'Journalist and director. In journalism since 2018, with articles and reports in Dar Al-Hilal, and in Egyptian media since 2019. Specialising in directing, editing and investigative reporting.',
+      desc: 'Journalist and director. In journalism since 2018, with two articles in Dar Al-Hilal, and in Egyptian media since 2019. Specialising in directing, editing and investigative reporting.',
       year: '2026',
       arrow: '→',
       toggle: 'التبديل إلى العربية'
@@ -382,7 +382,7 @@
     if (d) d.setAttribute('content', c.desc);
     Array.prototype.forEach.call(document.querySelectorAll('.btn i'), function (i) { i.textContent = c.arrow; });
     var y = document.querySelector('.year');
-    if (y) y.textContent = c.year;
+    if (y) y.textContent = new Date().toLocaleDateString(LANG === 'en' ? 'en' : 'ar-EG', { year: 'numeric' });
     Array.prototype.forEach.call(document.querySelectorAll('.lang__opt'), function (s) {
       s.classList.toggle('is-on', s.getAttribute('data-opt') === LANG);
     });
@@ -853,4 +853,22 @@
 
   /* ---------------- start ---------------- */
   applyLang(LANG);
+})();
+
+/* mobile menu */
+(function () {
+  var nav = document.querySelector('.nav');
+  var btn = document.querySelector('.menu-btn');
+  if (!nav || !btn) return;
+  function set(open) {
+    nav.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  }
+  btn.addEventListener('click', function () { set(!nav.classList.contains('is-open')); });
+  document.addEventListener('click', function (e) {
+    if (!nav.contains(e.target) || e.target.closest('.links a')) set(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); }
+  });
 })();

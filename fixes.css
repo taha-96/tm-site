@@ -1,0 +1,73 @@
+/* ============================================================
+   fixes.css — nav / mobile menu / small-screen polish
+   Loaded after styles.css, so every rule here wins on ties.
+   ============================================================ */
+
+/* ---------- 1. language toggle lives on the bar at every width ----------
+   The toggle used to be a child of .links (so it only showed inside the
+   menu on phones). index.html now puts it directly in .nav, and these
+   rules give it back the styling it had inside .links. */
+.nav .lang{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:0 0 4px;margin:0;margin-inline-start:clamp(16px,3vw,34px);
+  border:0;background:none;cursor:pointer;
+  font-family:'Kufi',sans-serif;font-weight:500;font-size:12px;line-height:1;
+  letter-spacing:.1em;color:rgba(200,161,90,.42);
+  transition:color .25s ease;-webkit-tap-highlight-color:transparent;
+}
+.nav .lang:hover,.nav .lang:focus-visible{color:var(--gold)}
+.nav .lang__sep{color:rgba(200,161,90,.22);font-size:11px}
+.nav .lang__opt{transition:color .25s ease}
+.nav .lang__opt.is-on{color:var(--gold)}
+
+/* desktop keeps the live arrangement: toggle at the far edge, links next, brand last */
+@media (min-width:861px){
+  .nav .links{margin-inline-start:auto}
+}
+
+/* ---------- 2. base tweaks (unchanged from the original file) ---------- */
+.menu-btn{display:none}
+.hero__inner>.hero__who{position:relative;z-index:3;margin:0 0 10px;font-size:17px;color:var(--gold)}
+.hero__sub{font-size:15px;color:#d3c7b0}
+.signature{color:#a2957f}
+.phone__cap{font-size:13px}
+.contact__k{font-size:13px}
+
+/* ---------- 3. phone + tablet: hamburger, panel, X ---------- */
+@media (max-width:860px){
+  .menu-btn{display:block;width:44px;height:44px;background:none;border:0;cursor:pointer;color:var(--bone);position:relative;margin-inline-start:14px;-webkit-tap-highlight-color:transparent}
+  .menu-btn span,.menu-btn span::before,.menu-btn span::after{position:absolute;left:11px;width:22px;height:2px;background:currentColor}
+  .menu-btn span{top:21px;transition:background .2s ease}
+  .menu-btn span::before,.menu-btn span::after{content:"";left:0;transition:transform .25s var(--ease)}
+  .menu-btn span::before{top:-7px}
+  .menu-btn span::after{top:7px}
+
+  /* open state: three lines become an X */
+  .nav.is-open .menu-btn span{background:transparent}
+  .nav.is-open .menu-btn span::before{transform:translateY(7px) rotate(45deg)}
+  .nav.is-open .menu-btn span::after{transform:translateY(-7px) rotate(-45deg)}
+
+  .nav.is-open{transform:none;background:#08070a}
+  .nav .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 24px 14px;background:#08070a;border-bottom:1px solid rgba(200,161,90,.25);max-height:80vh;overflow-y:auto}
+  .nav.is-open .links{display:flex}
+  .nav .links a:not([hidden]),.nav .links .nav__articles:not([hidden]){display:block;padding:12px 0;font-size:16px}
+  .nav .links a::after{display:none}
+  .nav .links a.is-active{color:var(--gold)}
+
+  /* the toggle stays on the bar, so it just needs a 44px tap target */
+  .nav .lang{align-self:center;min-height:44px;margin-inline-start:auto;padding:0}
+}
+
+/* ---------- 4. small-screen typography (unchanged) ---------- */
+@media (max-width:560px){
+  .hero__h1{flex-direction:row;justify-content:center;gap:10px;font-size:28px}
+  .hero__h1 .dot{display:inline-block;margin:0;align-self:center}
+  .hero__sub{font-size:13.5px}
+}
+@media (max-width:520px){
+  .ig-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media (max-width:560px){
+  .hero__h1 .hl{flex:none}
+  html[lang="en"] .hero__h1{font-size:21px;gap:8px}
+}

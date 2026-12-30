@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title id="doc-title">طه أسعد الهمامي — صحفي ومخرج</title>
-<meta name="description" id="doc-desc" content="صحفي ومخرج، عمل في الصحافة منذ ٢٠١٨، ونُشر له مقالات وتقارير في دار الهلال، وفي الإعلام المصري منذ ٢٠١٩. متخصص في الإخراج والمونتاج والتحقيقات الاستقصائية.">
+<meta name="description" id="doc-desc" content="صحفي ومخرج، عمل في الصحافة منذ ٢٠١٨، ونُشر له مقالان في دار الهلال، وفي الإعلام المصري منذ ٢٠١٩. متخصص في الإخراج والمونتاج والتحقيقات الاستقصائية.">
 <meta name="theme-color" content="#08070a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="styles.css?v=20261227-01">
 <link rel="stylesheet" href="apps.css?v=2">
 <link rel="stylesheet" href="infographic.css?v=20261229-5">
+<link rel="stylesheet" href="fixes.css?v=1">
 </head>
 <body>
 
@@ -38,7 +39,7 @@
 
 <nav class="nav" aria-label="التنقل الرئيسي" data-en-aria="Main navigation">
   <a class="brand" href="#top">TM<span class="brand__name">Taha El-Hammamey</span></a>
-  <div class="links">
+  <div class="links" id="nav-links">
     <a href="#about" data-en="About">عني</a>
     <a href="#work" data-en="Documentary">وثائقي</a>
     <a class="nav__reports" href="#reports" data-en="Reports" hidden>تقارير</a>
@@ -48,10 +49,11 @@
     <a href="#services" data-en="Services">الخدمات</a>
     <a class="nav__articles" href="#articles" data-en="Articles" hidden>المقالات</a>
     <a href="#contact" data-en="Contact">تواصل</a>
-    <button class="lang" type="button" aria-label="تبديل اللغة / Switch language">
-      <span class="lang__opt" data-opt="ar">ع</span><span class="lang__sep" aria-hidden="true">/</span><span class="lang__opt" data-opt="en">EN</span>
-    </button>
   </div>
+  <button class="lang" type="button" aria-label="تبديل اللغة / Switch language">
+    <span class="lang__opt" data-opt="ar">ع</span><span class="lang__sep" aria-hidden="true">/</span><span class="lang__opt" data-opt="en">EN</span>
+  </button>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="القائمة" data-en-aria="Menu"><span></span></button>
 </nav>
 
 <main id="top">
@@ -64,8 +66,9 @@
     <div class="hero__dust" aria-hidden="true"></div>
 
     <div class="hero__inner">
+      <p class="hero__who" data-en="Taha El-Hammamey, journalist and director">طه أسعد الهمامي، صحفي ومخرج</p>
       <h1 class="hero__h1">
-        <span class="hl"><span class="hl__in" data-en="Writing">كتابة</span></span><i class="dot">·</i><span class="hl"><span class="hl__in" data-en="Directing">إخراج</span></span><i class="dot">·</i><span class="hl"><span class="hl__in" data-en="Creativity">إبداع</span></span>
+        <span class="hl"><span class="hl__in" data-en="Radio">إذاعة</span></span><i class="dot">·</i><span class="hl"><span class="hl__in" data-en="Television">تلفزيون</span></span><i class="dot">·</i><span class="hl"><span class="hl__in" data-en="Journalism">صحافة</span></span>
       </h1>
       <div class="hero__rule reveal" style="--d:.1s"></div>
 
@@ -93,20 +96,6 @@
       <p class="about__text reveal" style="--d:.04s" data-en="I have worked in journalism since early 2018, and two of my articles have been published in Dar El-Hilal.">أعمل في الصحافة منذ مطلع 2018، ونُشر لي مقالان في دار الهلال.</p>
       <p class="about__text reveal" style="--d:.08s" data-en="I have worked in media since 2019, starting at Egyptian Television, then Al-Mahwar, and now at Al-Shams satellite channel.">وفي الإعلام منذ 2019، بدأت من التليفزيون المصري مروراً بقناة المحور حتى قناة الشمس الفضائية.</p>
       <p class="about__text reveal" style="--d:.12s" data-en="I currently specialise in directing and editing, and I write scripts, news reports and investigative journalism, taking work from the first idea to the final cut.">أتخصص حالياً في الإخراج والمونتاج، وأكتب السكريبتات والتقارير الإخبارية والتحقيقات الاستقصائية، وأمسك العمل من الفكرة إلى النسخة النهائية.</p>
-      <p class="about__stat reveal" style="--d:.1s" data-en="Eight years in journalism, seven in media and new media.">خبرة ثمانية أعوام في الصحافة، وسبعة في الإعلام والإعلام الجديد.</p>
-    </div>
-  </section>
-
-  <section class="chapter" id="chapter" aria-label="عن الشغل" data-en-aria="About the work">
-    <div class="chapter__pin">
-      <div class="chapter__wall" aria-hidden="true"></div>
-      <div class="chapter__veil" aria-hidden="true"></div>
-      <div class="chapter__copy">
-        <span class="chapter__kicker">TM</span>
-        <h2 class="chapter__title" data-en="Writing · Directing · Creativity">كتابة · إخراج · إبداع</h2>
-        <p class="chapter__body" data-en="From first idea to final cut: picture, sound and story.">من الفكرة للنسخة النهائية: صورة، وصوت، وحكاية.</p>
-        <div class="chapter__rule" aria-hidden="true"></div>
-      </div>
     </div>
   </section>
 
@@ -131,11 +120,11 @@
         <h3 class="work-card__title" data-en="The Mosque of Sheikh El-Arab Hammam">مسجد شيخ العرب همام</h3>
       </article>
       <article class="work-card reveal" style="--d:.18s">
-        <button class="work-card__media" type="button" data-src="video-3.mp4" data-poster="poster-3.jpg" aria-label="تشغيل: الأستاذ فهمي عمر — وثائقي" data-en-aria="Play: Fahmy Omar — A Documentary">
+        <button class="work-card__media" type="button" data-src="video-3.mp4" data-poster="poster-3.jpg" aria-label="تشغيل: فهمي عمر: صوت الإذاعة" data-en-aria="Play: Fahmy Omar: The Voice of Radio">
           <img src="poster-3.jpg" alt="" width="1280" height="720" loading="lazy">
           <span class="work-card__play" aria-hidden="true"></span>
         </button>
-        <h3 class="work-card__title" data-en="Fahmy Omar — A Documentary">الأستاذ فهمي عمر — وثائقي</h3>
+        <h3 class="work-card__title" data-en="Fahmy Omar: The Voice of Radio">فهمي عمر: صوت الإذاعة</h3>
       </article>
       <article class="work-card reveal" style="--d:.25s">
         <button class="work-card__media" type="button" data-src="video-4.mp4" data-poster="poster-4.jpg" aria-label="تشغيل: شهادة من حرب اليمن - عبدالمجيد السايح (خاص)" data-en-aria="Play: A testimony from the Yemen war - Abdel Meguid El-Sayeh (exclusive)">
@@ -175,6 +164,19 @@
     </div>
 
     <div class="ig-grid" id="ig-grid"></div>
+  </section>
+
+  <section class="chapter" id="chapter" aria-label="عن الشغل" data-en-aria="About the work">
+    <div class="chapter__pin">
+      <div class="chapter__wall" aria-hidden="true"></div>
+      <div class="chapter__veil" aria-hidden="true"></div>
+      <div class="chapter__copy">
+        <span class="chapter__kicker">TM</span>
+        <h2 class="chapter__title" data-en="Writing · Directing · Creativity">كتابة · إخراج · إبداع</h2>
+        <p class="chapter__body" data-en="From first idea to final cut: picture, sound and story.">من الفكرة للنسخة النهائية: صورة، وصوت، وحكاية.</p>
+        <div class="chapter__rule" aria-hidden="true"></div>
+      </div>
+    </div>
   </section>
 
   <section class="section ads" id="ads" hidden>
@@ -231,7 +233,7 @@
         <div class="apps__mark"><img src="athar-icon.png" alt="شعار تطبيق أثر" width="192" height="192" loading="lazy"></div>
         <div class="apps__copy">
           <h3 class="apps__name" data-en="ATHAR">أثر</h3>
-          <p class="apps__line" data-en="The first app that turns a local story into a tracked case.">أول تطبيق يحوّل الخبر المحلي لقضية متابعة</p>
+          <p class="apps__line" data-en="An app that turns a local story into a tracked case.">تطبيق يحوّل الخبر المحلي لقضية متابعة</p>
           <p class="apps__status"><span class="apps__status__k" data-en="For journalists">خدمة للصحفيين</span><span class="apps__status__pill" data-en="In development">قيد التطوير</span></p>
         </div>
       </div>
@@ -338,6 +340,6 @@
 
 
 
-<script src="app.js?v=20261229-02" defer></script>
+<script src="app.js?v=20261230-01" defer></script>
 </body>
 </html>
