@@ -247,7 +247,15 @@
       btn.setAttribute('data-en-aria', 'View full size: ' + (it.en || it.ar || ''));
       btn.setAttribute('aria-label', 'عرض بالحجم الكامل: ' + (it.ar || ''));
       i18nAria.push(btn);
+      var bg = document.createElement('img');
+      bg.className = 'ig-card__bg';
+      bg.src = it.src || '';
+      bg.alt = '';
+      bg.setAttribute('aria-hidden', 'true');
+      bg.loading = 'lazy';
+      bg.decoding = 'async';
       var img = document.createElement('img');
+      img.className = 'ig-card__img';
       img.src = it.src || '';
       img.alt = '';
       img.loading = 'lazy';
@@ -255,6 +263,7 @@
       var zoom = document.createElement('span');
       zoom.className = 'ig-card__zoom';
       zoom.setAttribute('aria-hidden', 'true');
+      btn.appendChild(bg);
       btn.appendChild(img);
       btn.appendChild(zoom);
       card.appendChild(btn);
@@ -271,7 +280,7 @@
   var lb = document.getElementById('ig-lb');
   var lbImg = document.getElementById('ig-lb-img');
   var lbCount = document.getElementById('ig-lb-count');
-  var lbIndex = 0, lbLastFocus = null, lbTimer = 0;
+  var lbIndex = 0, lbLastFocus = null, lbTimer = 0, lbScrollY = 0;
 
   function pad2(n) { return ('0' + n).slice(-2); }
   function updateLbAlt() {
@@ -291,13 +300,15 @@
       if (n) { var pre = new Image(); pre.src = n.src; }
     });
   }
-  function lbOpen(i) {
+  function lbOpen(i, srcBtn) {
     if (!lb) return;
     clearTimeout(lbTimer);
-    lbLastFocus = document.activeElement;
+    lbLastFocus = srcBtn || document.activeElement;
+    lbScrollY = window.scrollY || window.pageYOffset || 0;
     lbShow(i);
     var sbw = window.innerWidth - docEl.clientWidth;
     docEl.style.setProperty('--ig-sbw', (sbw > 0 ? sbw : 0) + 'px');
+    docEl.style.setProperty('--ig-sy', lbScrollY + 'px');
     lb.hidden = false;
     docEl.classList.add('ig-lock');
     /* force a reflow so the fade starts from the closed state (no rAF: it must
@@ -307,24 +318,31 @@
     var c = document.getElementById('ig-lb-close');
     if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) { c.focus(); } }
   }
+  function lbRestore() {
+    try { window.scrollTo(0, lbScrollY); } catch (e) {}
+  }
   function lbClose() {
     if (!lb || lb.hidden) return;
     lb.classList.remove('is-open');
     docEl.classList.remove('ig-lock');
+    lbRestore();
     lbTimer = setTimeout(function () {
       lb.hidden = true;
       if (lbImg) lbImg.removeAttribute('src');
+      /* once the overlay is gone the page can be put back where it was, and the
+         thumbnail that opened the viewer takes the focus back */
+      lbRestore();
+      if (lbLastFocus && lbLastFocus.focus) {
+        try { lbLastFocus.focus({ preventScroll: true }); } catch (e) { try { lbLastFocus.focus(); } catch (e2) {} }
+      }
     }, 300);
-    if (lbLastFocus && lbLastFocus.focus) {
-      try { lbLastFocus.focus({ preventScroll: true }); } catch (e) { lbLastFocus.focus(); }
-    }
   }
   if (lb) {
     document.addEventListener('click', function (e) {
       var t = e.target;
       var btn = t && t.closest ? t.closest('.ig-card__btn') : null;
       if (btn && btn.getAttribute('data-ig') !== null) {
-        lbOpen(parseInt(btn.getAttribute('data-ig'), 10) || 0);
+        lbOpen(parseInt(btn.getAttribute('data-ig'), 10) || 0, btn);
       }
     });
     var lbCloseBtn = document.getElementById('ig-lb-close');
@@ -441,11 +459,31 @@
         var i = sections.indexOf(e.target);
         links.forEach(function (a, j) { a.classList.toggle('is-active', i === j); });
       });
+      pinLastLink();
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(function (s) { if (s) nav.observe(s); });
   }
 
   var navEl = document.querySelector('.nav');
+
+  /* the page bottom is as far as the last section can come, and it stops short
+     of the middle band the observer watches: at the very bottom the last link wins */
+  function pinLastLink() {
+    var doc = document.documentElement;
+    if ((window.innerHeight + (window.scrollY || 0)) < doc.scrollHeight - 40) return;
+    var shown = links.filter(function (a) { return !a.hidden; });
+    var last = shown[shown.length - 1];
+    if (last) links.forEach(function (a) { a.classList.toggle('is-active', a === last); });
+  }
+  window.addEventListener('scroll', pinLastLink, { passive: true });
+  window.addEventListener('resize', pinLastLink);
+
+  /* the sticky bar's real height, so anchor jumps land below it */
+  function setNavH() {
+    if (navEl) document.documentElement.style.setProperty('--nav-h', navEl.offsetHeight + 'px');
+  }
+  setNavH();
+  window.addEventListener('resize', setNavH);
   var lastY = window.scrollY || 0;
 
   /* ---------------- scroll-driven motion ---------------- */
@@ -860,9 +898,14 @@
   var nav = document.querySelector('.nav');
   var btn = document.querySelector('.menu-btn');
   if (!nav || !btn) return;
+  var menuY = 0;
   function set(open) {
+    if (open && !nav.classList.contains('is-open')) menuY = window.scrollY || window.pageYOffset || 0;
     nav.classList.toggle('is-open', open);
     btn.setAttribute('aria-expanded', String(open));
+    document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
+    document.documentElement.classList.toggle('menu-lock', open);
+    if (!open) { try { window.scrollTo(0, menuY); } catch (e) {} }
   }
   btn.addEventListener('click', function () { set(!nav.classList.contains('is-open')); });
   document.addEventListener('click', function (e) {

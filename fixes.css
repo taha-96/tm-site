@@ -64,9 +64,6 @@
   .hero__h1 .dot{display:inline-block;margin:0;align-self:center}
   .hero__sub{font-size:13.5px}
 }
-@media (max-width:520px){
-  .ig-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-}
 @media (max-width:560px){
   .hero__h1 .hl{flex:none}
   html[lang="en"] .hero__h1{font-size:21px;gap:8px}
@@ -98,3 +95,59 @@ html[lang="en"] .work-card__role{
 
 /* English titles reserve two lines so every chip starts on the same line */
 html[lang="en"] .work-card__title{min-height:3.6em}
+
+/* ============================================================
+   6. infographic cards: the whole design, never cropped
+   ------------------------------------------------------------
+   The frame is 2:3 and the poster sits inside it whole. What the
+   poster does not cover is filled by a blurred copy of the poster
+   itself, so the card edge always matches the design's own colours
+   (a flat colour could not: the eight designs run from near-white
+   to near-black). Same four-across grid at every width. */
+.ig-card__btn{aspect-ratio:2/3}
+.ig-card__btn img.ig-card__bg{
+  position:absolute;inset:-6%;
+  width:112%;height:112%;
+  padding:0;margin:0;
+  object-fit:cover;object-position:50% 50%;
+  filter:blur(20px) saturate(.9) brightness(.72);
+  transform:scale(1.04);
+  pointer-events:none;
+}
+.ig-card__btn img.ig-card__img{
+  position:relative;z-index:1;
+  object-fit:contain;object-position:50% 50%;
+}
+.ig-card__btn:hover img.ig-card__bg,
+.ig-card__btn:focus-visible img.ig-card__bg{filter:blur(20px) saturate(.95) brightness(.8)}
+
+/* ---------- 7. anchor jumps clear the sticky bar on every width ---------- */
+html{scroll-padding-top:var(--nav-h,0px)}
+.section,.chapter{scroll-margin-top:0}
+
+/* ---------- 8. mobile menu: full-screen panel, page locked behind it ---------- */
+html.menu-lock{overflow:hidden}
+html.menu-lock body{overflow:hidden}
+@media (max-width:860px){
+  /* while the menu is open the bar is pinned to the top: a sticky bar would
+     drift with the locked page, and its blur would trap the panel inside it */
+  .nav.is-open{
+    position:fixed;top:0;left:0;right:0;
+    transform:none!important;will-change:auto;
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+  .nav .links{
+    position:fixed;top:var(--nav-h,74px);left:0;right:0;bottom:0;
+    max-height:none;overflow-y:auto;overscroll-behavior:contain;
+    padding:10px 24px calc(28px + env(safe-area-inset-bottom,0px));
+    -webkit-overflow-scrolling:touch;
+  }
+}
+
+/* ---------- 9. lightbox: the page keeps its place while it is open ---------- */
+html.ig-lock body{
+  position:fixed;left:0;right:0;width:100%;
+  top:calc(var(--ig-sy,0px) * -1);
+  overflow:hidden;
+  padding-inline-end:var(--ig-sbw,0px);
+}
