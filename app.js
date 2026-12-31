@@ -139,6 +139,13 @@
       }
       card.appendChild(btn);
       card.appendChild(h3);
+      var role = document.createElement('p');
+      role.className = 'work-card__role';
+      role.textContent = 'فكرة ومونتاج وإخراج';
+      role.setAttribute('data-en', 'Concept, editing, directing');
+      role.setAttribute('data-ar', 'فكرة ومونتاج وإخراج');
+      i18nText.push(role);
+      card.appendChild(role);
       grid.appendChild(card);
       if (revealReady) { if (io) io.observe(card); else card.classList.add('is-in'); }
     }
